@@ -1,0 +1,3 @@
+# Keep vendored hashes and PowerShell fixtures identical across checkouts.
+skills/** text=auto eol=lf
+evaluation/test_pair.ps1 text eol=lf

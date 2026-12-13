@@ -1,0 +1,104 @@
+{
+  "dig-deeper": {
+    "name": "so-dig-deeper",
+    "title": "Dig Deeper",
+    "display": "SO Dig Deeper",
+    "mode": "vendor"
+  },
+  "dig-deeper-core": {
+    "name": "so-dig-deeper-core",
+    "title": "Dig Deeper Core",
+    "display": "SO Dig Deeper Core",
+    "mode": "vendor"
+  },
+  "dig-deeper-probe": {
+    "name": "so-dig-deeper-probe",
+    "title": "Dig Deeper Probe",
+    "display": "SO Dig Deeper Probe",
+    "mode": "vendor"
+  },
+  "fast-shot": {
+    "name": "so-fast-shot",
+    "title": "Fast Shot",
+    "display": "SO Fast Shot",
+    "mode": "vendor"
+  },
+  "present-clearly": {
+    "name": "so-present-clearly",
+    "title": "Present Clearly",
+    "display": "SO Present Clearly",
+    "mode": "vendor"
+  },
+  "retrospective": {
+    "name": "so-retrospective",
+    "title": "Retrospective",
+    "display": "SO Retrospective",
+    "mode": "vendor"
+  },
+  "s-dev": {
+    "name": "so-dev",
+    "title": "S Dev",
+    "display": "SO Dev",
+    "mode": "adapted"
+  },
+  "s-domain-modeling": {
+    "name": "so-domain-modeling",
+    "title": "S Domain Modeling",
+    "display": "SO Domain Modeling",
+    "mode": "vendor"
+  },
+  "s-qa": {
+    "name": "so-qa",
+    "title": "S QA",
+    "display": "SO QA",
+    "mode": "adapted"
+  },
+  "s-ui-check": {
+    "name": "so-ui-check",
+    "title": "S UI Check",
+    "display": "SO UI Check",
+    "mode": "adapted"
+  },
+  "s-waydriver": {
+    "name": "so-waydriver",
+    "title": "S Waydriver",
+    "display": "SO Waydriver",
+    "mode": "adapted"
+  },
+  "security-check": {
+    "name": "so-security-check",
+    "title": "Security Check",
+    "display": "SO Security Check",
+    "mode": "vendor"
+  },
+  "sflo-waydriver": {
+    "name": "sflo-open",
+    "title": "SFLO Waydriver",
+    "display": "SFLO Open",
+    "mode": "adapted"
+  },
+  "skill-compressor": {
+    "name": "so-skill-compressor",
+    "title": "Skill Compressor",
+    "display": "SO Skill Compressor",
+    "mode": "vendor"
+  },
+  "slop-sweep": {
+    "name": "so-slop-sweep",
+    "title": "Slop Sweep",
+    "display": "SO Slop Sweep",
+    "mode": "vendor"
+  },
+  "smart-shot": {
+    "name": "smart-shot-open",
+    "title": "Smart Shot",
+    "display": "Smart Shot Open",
+    "mode": "adapted"
+  },
+  "walk-the-path": {
+    "name": "so-walk-the-path",
+    "title": "Walk the Path",
+    "display": "SO Walk the Path",
+    "mode": "vendor"
+  }
+}

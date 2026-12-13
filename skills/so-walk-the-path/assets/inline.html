@@ -1,0 +1,38 @@
+<section id="REPLAY_ROOT" class="journey-inline" aria-label="Journey replay">
+  <h2 data-slot="title"></h2>
+  <p data-slot="format" class="text-small text-muted"></p>
+  <div class="viz-controls">
+    <button class="btn" data-slot="previous" aria-label="Previous step">←</button>
+    <button class="btn btn-primary" data-slot="play">Play journey</button>
+    <button class="btn" data-slot="next" aria-label="Next step">→</button>
+    <button class="btn" data-slot="overview" aria-pressed="false">Overview</button>
+    <label class="form-label">Pause per step<select class="form-select" data-slot="dwell"><option value="1800">Quick · 1.8s</option><option value="4000" selected>Read · 4s</option><option value="7000">Reflect · 7s</option></select></label>
+  </div>
+  <label class="form-label">Journey step <span data-slot="position"></span><input class="form-range" data-slot="scrub" aria-label="Journey step" type="range" min="0" value="0"></label>
+  <p data-slot="status" aria-live="polite" class="text-small"></p>
+  <section class="step-focus" aria-label="Current journey step">
+    <div class="goal" data-slot="goal-section"><strong>Destination at this step</strong><div id="goal-prose" data-slot="goal"></div></div>
+    <section data-slot="destination-beat" aria-label="Destination change" hidden></section>
+    <div class="step-body">
+    <section aria-label="Question route">
+    <div class="viz-controls" aria-label="Graph navigation">
+      <button class="btn" data-slot="zoom-out" aria-label="Zoom out">−</button><button class="btn" data-slot="zoom-in" aria-label="Zoom in">+</button><button class="btn" data-slot="follow">Follow step</button><span data-slot="camera-status" class="text-small text-muted">Following step</span>
+    </div>
+    <div class="route-viewport" data-slot="viewport" role="region" aria-label="Reached questions and selected answer path. Drag to pan."><div class="route-world" data-slot="world"></div></div>
+    </section>
+    <section aria-label="Recorded evidence"><h3>Recorded evidence</h3><div data-slot="evidence"></div><p data-slot="evidence-status" class="text-small"></p></section>
+    </div>
+  </section>
+  <details><summary>Destination history</summary><div data-slot="history"></div></details>
+  <p class="text-small text-muted" data-slot="coverage"></p>
+  <script id="trail-data" type="application/json">/*REPLAY_DATA*/</script>
+</section>
+<style>
+/*REPLAY_STYLE*/
+</style>
+<script>
+(() => {
+const root = document.getElementById("REPLAY_ROOT");
+/*REPLAY_APP*/
+})();
+</script>

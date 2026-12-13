@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.scratch/
+.sflo/
+.DS_Store
+/dist/
+docs/
+.env
+.env.*
+node_modules/

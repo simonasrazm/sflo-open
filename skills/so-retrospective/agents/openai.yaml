@@ -1,0 +1,5 @@
+interface:
+  display_name: "SO Retrospective"
+  short_description: "Learn from work and diagnose missed instructions"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SO Dig Deeper Core"
+policy:
+  allow_implicit_invocation: false

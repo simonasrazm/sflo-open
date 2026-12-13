@@ -1,0 +1,94 @@
+{
+  "repository": "https://github.com/mattpocock/skills",
+  "commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
+  "verifiedOn": "2026-10-05",
+  "files": [
+    {
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "sha256": "fee6e1d0c50f0e736b4ef8a599060c959afae904c9a97d82c97f049fcc3aa0f1",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/wayfinder/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/domain-modeling/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/ADR-FORMAT.md",
+      "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/domain-modeling/ADR-FORMAT.md"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+      "sha256": "21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md"
+    },
+    {
+      "path": "skills/engineering/research/SKILL.md",
+      "sha256": "985569f15739c713d6784887c3d186d4ef9ac85bec5ad9c068d25bf0739928e4",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/research/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/prototype/SKILL.md",
+      "sha256": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/engineering/prototype/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/grilling/SKILL.md",
+      "sha256": "10ff989e7498b23b5acb49d5048f11dcd906757d2f79c5cdf8a00001381296f2",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/skills/productivity/grilling/SKILL.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "url": "https://raw.githubusercontent.com/mattpocock/skills/24fe0ef7737efae15c87225755e9f6f5965e4888/LICENSE"
+    }
+  ],
+  "ports": [
+    {
+      "upstream": "skills/engineering/wayfinder/SKILL.md",
+      "local": "skills/so-waydriver/SKILL.md",
+      "adaptations": [
+        "Autonomous discovery with consequential human handoffs",
+        "Separate delivery map and resumable Markdown execution",
+        "Multiple safe units per context"
+      ]
+    },
+    {
+      "upstream": "skills/engineering/domain-modeling",
+      "local": "skills/so-domain-modeling",
+      "adaptations": [
+        "Original modeling sections and examples retained; GLOSSARY defaults with legacy CONTEXT compatibility and loss-aware migration",
+        "Evidence-first clarification for consequential unresolved meanings",
+        "Code or operational evidence for behavior reconciliation",
+        "Existing project record conventions take precedence over default paths",
+        "Task origin, decision ownership and requirement/ADR supersession"
+      ]
+    },
+    {
+      "upstream": "skills/engineering/research/SKILL.md",
+      "local": "skills/so-waydriver/references/discovery.md",
+      "adaptations": [
+        "Evidence outcome instead of mandatory background agent"
+      ]
+    },
+    {
+      "upstream": "skills/engineering/prototype/SKILL.md",
+      "local": "skills/so-waydriver/references/prototype.md",
+      "adaptations": [
+        "Medium selected by decision and falsifier rather than fixed software recipe"
+      ]
+    },
+    {
+      "upstream": "skills/productivity/grilling/SKILL.md",
+      "local": "skills/so-waydriver/references/discovery.md",
+      "adaptations": [
+        "Ask after consequential evidence gaps remain"
+      ]
+    }
+  ],
+  "updatePolicy": "Maintainer-only: compare pinned upstream files and these adaptation boundaries; test affected behavior before adopting an update. Runtime skill use does not fetch or compare upstream.",
+  "previousCommit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+  "release": "v1.3.1",
+  "publicPortScope": "Glossary naming and compatible on-demand migration only; other reviewed capabilities are not included in this port."
+}

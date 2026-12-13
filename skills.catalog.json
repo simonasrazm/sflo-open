@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "version": "1.0.1-rc.3",
+  "releaseUnit": "collection",
+  "skills": [
+    {
+      "name": "so-dig-deeper",
+      "path": "skills/so-dig-deeper",
+      "maturity": "stable",
+      "releaseUnit": "so-dig-deeper",
+      "version": "2.0.1"
+    },
+    {
+      "name": "so-dig-deeper-core",
+      "path": "skills/so-dig-deeper-core",
+      "maturity": "stable",
+      "releaseUnit": "so-dig-deeper",
+      "version": "2.0.1"
+    },
+    {
+      "name": "so-dig-deeper-probe",
+      "path": "skills/so-dig-deeper-probe",
+      "maturity": "stable",
+      "releaseUnit": "so-dig-deeper",
+      "version": "2.0.1"
+    },
+    {
+      "name": "so-fast-shot",
+      "path": "skills/so-fast-shot",
+      "maturity": "stable",
+      "releaseUnit": "so-fast-shot",
+      "version": "0.1.0"
+    },
+    {
+      "name": "so-present-clearly",
+      "path": "skills/so-present-clearly",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "so-dev",
+      "path": "skills/so-dev",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "so-domain-modeling",
+      "path": "skills/so-domain-modeling",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "so-qa",
+      "path": "skills/so-qa",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "so-ui-check",
+      "path": "skills/so-ui-check",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "so-waydriver",
+      "path": "skills/so-waydriver",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "so-security-check",
+      "path": "skills/so-security-check",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "sflo-open",
+      "path": "skills/sflo-open",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "so-skill-compressor",
+      "path": "skills/so-skill-compressor",
+      "maturity": "stable",
+      "releaseUnit": "so-skill-compressor",
+      "version": "0.1.1"
+    },
+    {
+      "name": "so-slop-sweep",
+      "path": "skills/so-slop-sweep",
+      "maturity": "stable",
+      "releaseUnit": "sflo-open",
+      "version": "1.0.1-rc.2"
+    },
+    {
+      "name": "smart-shot-open",
+      "path": "skills/smart-shot-open",
+      "maturity": "stable",
+      "releaseUnit": "smart-shot-open",
+      "version": "2.0.0"
+    },
+    {
+      "name": "so-retrospective",
+      "path": "skills/so-retrospective",
+      "maturity": "stable",
+      "releaseUnit": "so-retrospective",
+      "version": "0.1.0"
+    },
+    {
+      "name": "so-walk-the-path",
+      "path": "skills/so-walk-the-path",
+      "maturity": "arena",
+      "releaseUnit": "so-walk-the-path",
+      "version": "0.1.0"
+    }
+  ],
+  "releaseUnits": {
+    "smart-shot-open": {
+      "version": "2.0.0",
+      "members": [
+        "smart-shot-open"
+      ]
+    },
+    "so-dig-deeper": {
+      "version": "2.0.1",
+      "members": [
+        "so-dig-deeper",
+        "so-dig-deeper-core",
+        "so-dig-deeper-probe"
+      ]
+    },
+    "so-fast-shot": {
+      "version": "0.1.0",
+      "members": [
+        "so-fast-shot"
+      ]
+    },
+    "so-skill-compressor": {
+      "version": "0.1.1",
+      "members": [
+        "so-skill-compressor"
+      ]
+    },
+    "sflo-open": {
+      "version": "1.0.1-rc.2",
+      "members": [
+        "so-present-clearly",
+        "so-dev",
+        "so-domain-modeling",
+        "so-qa",
+        "so-ui-check",
+        "so-waydriver",
+        "so-security-check",
+        "sflo-open",
+        "so-slop-sweep"
+      ]
+    },
+    "so-retrospective": {
+      "version": "0.1.0",
+      "members": [
+        "so-retrospective"
+      ]
+    },
+    "so-walk-the-path": {
+      "version": "0.1.0",
+      "members": [
+        "so-walk-the-path"
+      ]
+    }
+  }
+}

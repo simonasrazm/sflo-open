@@ -1,0 +1,272 @@
+{
+  "skills/so-dig-deeper-core/SKILL.md": {
+    "executable": false,
+    "generated": "e9f4c65bd32392aaab23eabc2fcd823924bcba32515ff59ec604dc312bc344a1",
+    "sha256": "c6f59e3c37f5c165db74c7804a09aae8fa46d37b36fd97f84c0b5c845a72fd6d",
+    "source": "skills/dig-deeper-core/SKILL.md"
+  },
+  "skills/so-dig-deeper-core/agents/openai.yaml": {
+    "executable": false,
+    "generated": "eeddcd0f0d7b1e8ab35088be9cb196547d70dc5f2535a7ae4b6da2d69fa638be",
+    "sha256": "04654c8a903e72bae8eb153c7fa9107e81eee31cd74b45aa38453af65a80a420",
+    "source": "skills/dig-deeper-core/agents/openai.yaml"
+  },
+  "skills/so-dig-deeper-core/references/dimensions.md": {
+    "executable": false,
+    "generated": "7006c2f84767a6587d6a006e7fd52bcc1f0cdafe1e34470a1a88e12fcbb47189",
+    "sha256": "9e6a0a6d8fa5a19e875d4741ee32497eb225e1c8bb5c6c206e5c2c98da362d23",
+    "source": "skills/dig-deeper-core/references/dimensions.md"
+  },
+  "skills/so-dig-deeper-core/references/interrogator.md": {
+    "executable": false,
+    "generated": "ca737c7ed35a428fb1d2ee87019cf25f8904ba92a3484e196cda47d7775c1fb6",
+    "sha256": "3e5cf95e3b0b7c66bcf7c43188326d11661da0ede81fcd442847d65722442871",
+    "source": "skills/dig-deeper-core/references/interrogator.md"
+  },
+  "skills/so-dig-deeper-core/references/troubleshooter.md": {
+    "executable": false,
+    "generated": "28c4f9de95a28193dafa940cca1fd7e7a37a030f0b1c6b87fe8867bd665dee0e",
+    "sha256": "7b28deaf81c28a48ef4786b2628ec4387292fee1bcef8d42540850144c8640c7",
+    "source": "skills/dig-deeper-core/references/troubleshooter.md"
+  },
+  "skills/so-dig-deeper-probe/SKILL.md": {
+    "executable": false,
+    "generated": "f15ffaba1116f72ca7d6e6c6b26b9cd1e55fd01974d72bcf7625b0a096eb53d6",
+    "sha256": "f1f7045d9ebb31855834e5c2e64b57f76f9cc09055aaf9d5908af17725b14fca",
+    "source": "skills/dig-deeper-probe/SKILL.md"
+  },
+  "skills/so-dig-deeper-probe/agents/openai.yaml": {
+    "executable": false,
+    "generated": "c042e0c2a3997df6928f1ba59511a509e76470a14c2a8372c5ac541b3bdb0a46",
+    "sha256": "0bdab86c6d45887574e0fcdff983fddc88c4d061f10511fdb243bb2ace99aca0",
+    "source": "skills/dig-deeper-probe/agents/openai.yaml"
+  },
+  "skills/so-dig-deeper/SKILL.md": {
+    "executable": false,
+    "generated": "7824628a4a92c416ac80c313028fbf16a85b8bee6353e684d417c5e1852806a4",
+    "sha256": "b9957ad9b7d03ea7b438b4f64c87076d7fc6df85016d76433482597db28da27d",
+    "source": "skills/dig-deeper/SKILL.md"
+  },
+  "skills/so-dig-deeper/agents/openai.yaml": {
+    "executable": false,
+    "generated": "247dfd1259d8f64e8b0b2554daec82f0ab4b5c6aa0f188e095a5590ef7f072f3",
+    "sha256": "fc0bb22cf4129dbbb0a2432e32f8adc3c30c2b2d0167f1a0a654db0dd1927c05",
+    "source": "skills/dig-deeper/agents/openai.yaml"
+  },
+  "skills/so-domain-modeling/ADR-FORMAT.md": {
+    "executable": false,
+    "generated": "4d43ef89fcca9e042adacde4f919bc52a9d160f63ba1adfeccd6c163aa05e6fd",
+    "sha256": "4d43ef89fcca9e042adacde4f919bc52a9d160f63ba1adfeccd6c163aa05e6fd",
+    "source": "skills/s-domain-modeling/ADR-FORMAT.md"
+  },
+  "skills/so-domain-modeling/CONTEXT-FORMAT.md": {
+    "executable": false,
+    "generated": "316fdbabe3ca582b3d7fe080a520237e93154bbfbe879297efdf95505124768e",
+    "sha256": "316fdbabe3ca582b3d7fe080a520237e93154bbfbe879297efdf95505124768e",
+    "source": "skills/s-domain-modeling/CONTEXT-FORMAT.md"
+  },
+  "skills/so-domain-modeling/GLOSSARY-FORMAT.md": {
+    "executable": false,
+    "generated": "3d2d4271cccd291aeda9547749616b5ebe3f756a798eeee71bd7c1550f9a8eab",
+    "sha256": "3d2d4271cccd291aeda9547749616b5ebe3f756a798eeee71bd7c1550f9a8eab",
+    "source": "skills/s-domain-modeling/GLOSSARY-FORMAT.md"
+  },
+  "skills/so-domain-modeling/GLOSSARY-MIGRATION.md": {
+    "executable": false,
+    "generated": "498b6fcba770aa3c1257c65d24d8d0333a8f0c568c2707f5fc66cf89aefc9901",
+    "sha256": "498b6fcba770aa3c1257c65d24d8d0333a8f0c568c2707f5fc66cf89aefc9901",
+    "source": "skills/s-domain-modeling/GLOSSARY-MIGRATION.md"
+  },
+  "skills/so-domain-modeling/SKILL.md": {
+    "executable": false,
+    "generated": "4aabab3b750bf15cece30aacf86def5025465444b2ed7f058535633b34afcaad",
+    "sha256": "5e7fc32249a181407364a36d43ad45aab2474f26c818459e57a4383b073e9e52",
+    "source": "skills/s-domain-modeling/SKILL.md"
+  },
+  "skills/so-domain-modeling/THIRD_PARTY_NOTICES.md": {
+    "executable": false,
+    "generated": "e35fda5020d3cddd785cf636304f4a0f4e715bd280156107475f0cd4c5ec059a",
+    "sha256": "e35fda5020d3cddd785cf636304f4a0f4e715bd280156107475f0cd4c5ec059a",
+    "source": "skills/s-domain-modeling/THIRD_PARTY_NOTICES.md"
+  },
+  "skills/so-domain-modeling/agents/openai.yaml": {
+    "executable": false,
+    "generated": "fd5a02a74a5d4826c55a4083e76d71834f82b8856d009b82288a5037d58d220c",
+    "sha256": "0e84229aedd71566f35b4834d012c3c032bd94a3dcf32af7e872d9de99a2849a",
+    "source": "skills/s-domain-modeling/agents/openai.yaml"
+  },
+  "skills/so-fast-shot/SKILL.md": {
+    "executable": false,
+    "generated": "4e46ba50237505bd013758f1da4337f93345202dd3887e93a994b13e9c15e6e0",
+    "sha256": "301a05d4cca676c286935d1c77e5124f9e8d0488a00893c2e085fb7717b88633",
+    "source": "skills/fast-shot/SKILL.md"
+  },
+  "skills/so-fast-shot/agents/openai.yaml": {
+    "executable": false,
+    "generated": "02b36310966d7fc759385129f566def6c54adb1d524d58a25be7e3f7e1272aee",
+    "sha256": "54d1156e15e149764cd31c8a05113100471682945f5c8b44ebad5abe5180825b",
+    "source": "skills/fast-shot/agents/openai.yaml"
+  },
+  "skills/so-present-clearly/SKILL.md": {
+    "executable": false,
+    "generated": "dfe724d235901a1c1e3a88401a0f4561d106390bc234a4aae51c2772c0ddfaab",
+    "sha256": "011e36743a36d53151f3d8d04aec928fe6256fe762f29e8ff5c65650fca46260",
+    "source": "skills/present-clearly/SKILL.md"
+  },
+  "skills/so-present-clearly/references/catch-up.md": {
+    "executable": false,
+    "generated": "c3c9b2649672fcb946158970a92edd660373860690d442f366228a66db6261d7",
+    "sha256": "c3c9b2649672fcb946158970a92edd660373860690d442f366228a66db6261d7",
+    "source": "skills/present-clearly/references/catch-up.md"
+  },
+  "skills/so-present-clearly/references/examples.md": {
+    "executable": false,
+    "generated": "3ec0e4c375e918493f036be0e220f1c22a237c73cf2cee1b17b6296808fcbe70",
+    "sha256": "3ec0e4c375e918493f036be0e220f1c22a237c73cf2cee1b17b6296808fcbe70",
+    "source": "skills/present-clearly/references/examples.md"
+  },
+  "skills/so-retrospective/SKILL.md": {
+    "executable": false,
+    "generated": "0e3e365c40b1f3510317cf0ae47fee166c66392518ee3ef07103dd76eb0d7d8f",
+    "sha256": "52c3df9859f30286883a90a75627e14086c773e95f738bb8110d4ef9fd448fe6",
+    "source": "skills/retrospective/SKILL.md"
+  },
+  "skills/so-retrospective/agents/openai.yaml": {
+    "executable": false,
+    "generated": "a27b4a1f8b828283f6d02492658c841d9d02927cca798c9e56dcfacfc9a3728f",
+    "sha256": "846ce60653784b9164251fbe79a1023e5558bf9a47425ccc1aa97615d93a1b80",
+    "source": "skills/retrospective/agents/openai.yaml"
+  },
+  "skills/so-security-check/SKILL.md": {
+    "executable": false,
+    "generated": "83d9f809037dcf52837f6661bb9fc3237e7f7d8d1b06cd57ad0c468560e87c3d",
+    "sha256": "0af7ae452b14d2a5541b9b7671d526961838317938cc08ef9801940034295840",
+    "source": "skills/security-check/SKILL.md"
+  },
+  "skills/so-security-check/agents/openai.yaml": {
+    "executable": false,
+    "generated": "28b91707ad5f2519322b76c6c2ebc40ee57beb1006e48abad15e7068aeb9b348",
+    "sha256": "ccd0dd59ad3024ad834e3a45138301cff7da03a02fb19fb223fc1d7131f83659",
+    "source": "skills/security-check/agents/openai.yaml"
+  },
+  "skills/so-skill-compressor/SKILL.md": {
+    "executable": false,
+    "generated": "9602acbd437d7886ec5be4659dbf3787440d6e94cda8b6f552b84b66ced019a6",
+    "sha256": "5be8bce4355480235c10d812ce4d5bb8aa1f61171eeb8e588b2dfdcd1ef3c59a",
+    "source": "skills/skill-compressor/SKILL.md"
+  },
+  "skills/so-skill-compressor/agents/openai.yaml": {
+    "executable": false,
+    "generated": "1d4e5162340656ba97f0d50ac0230f75ec12ddf0a01d64642a281ea7da627fee",
+    "sha256": "e4b57150cd04ecc19a781e409843daef30b18e2d9514dc41d96a49d4d98ac6e4",
+    "source": "skills/skill-compressor/agents/openai.yaml"
+  },
+  "skills/so-skill-compressor/references/evaluation-protocol.md": {
+    "executable": false,
+    "generated": "8ff0014cbe6b5c100bc734b471f171f1d22e57e0e105826da94123f573177921",
+    "sha256": "8ff0014cbe6b5c100bc734b471f171f1d22e57e0e105826da94123f573177921",
+    "source": "skills/skill-compressor/references/evaluation-protocol.md"
+  },
+  "skills/so-skill-compressor/references/transformation-mechanics.md": {
+    "executable": false,
+    "generated": "2e7f705f750919a3a373c657490e0acc704d3e151e636fa072b46328bf8150f3",
+    "sha256": "2e7f705f750919a3a373c657490e0acc704d3e151e636fa072b46328bf8150f3",
+    "source": "skills/skill-compressor/references/transformation-mechanics.md"
+  },
+  "skills/so-skill-compressor/scripts/measure_skill.py": {
+    "executable": false,
+    "generated": "5818d02f576d6b147642e9fd064ac3dc7fb179bc9122c62a762a3851f3bfbd5f",
+    "sha256": "5818d02f576d6b147642e9fd064ac3dc7fb179bc9122c62a762a3851f3bfbd5f",
+    "source": "skills/skill-compressor/scripts/measure_skill.py"
+  },
+  "skills/so-skill-compressor/scripts/test_measure_skill.py": {
+    "executable": false,
+    "generated": "d3186686f2b3971b0d4aa16dee3a241a408fe88fb31dc1170505e4aa3cadc614",
+    "sha256": "d3186686f2b3971b0d4aa16dee3a241a408fe88fb31dc1170505e4aa3cadc614",
+    "source": "skills/skill-compressor/scripts/test_measure_skill.py"
+  },
+  "skills/so-slop-sweep/SKILL.md": {
+    "executable": false,
+    "generated": "99e524bbd1116a234220fec55c1d12839725998f1a31798838691d177d00a85c",
+    "sha256": "8e424e30e9ad172c5fb0752a9b84996ba5280b8dd75b14dbb90ca97211d7dd4a",
+    "source": "skills/slop-sweep/SKILL.md"
+  },
+  "skills/so-slop-sweep/agents/openai.yaml": {
+    "executable": false,
+    "generated": "0de72bdbcf6322a2a2dc35e86d781a22cb93f67e73a8ce59b911779597baa350",
+    "sha256": "91351e614601ddb3f17665d147b01e2f90efc83b69f496336d5d67d657958e39",
+    "source": "skills/slop-sweep/agents/openai.yaml"
+  },
+  "skills/so-walk-the-path/SKILL.md": {
+    "executable": false,
+    "generated": "1c677265c690984377abf5b33c15de26b2e98190c5809841ca589312efb42531",
+    "sha256": "d190db67acbc5ea1c986072192be71537511f9579211cdabf4a11c2b4d20f4bc",
+    "source": "skills/walk-the-path/SKILL.md"
+  },
+  "skills/so-walk-the-path/assets/inline.css": {
+    "executable": false,
+    "generated": "52f48af34567f06fd465cbe618222c37c3cdaab077eb2e8d305238ef923cb757",
+    "sha256": "52f48af34567f06fd465cbe618222c37c3cdaab077eb2e8d305238ef923cb757",
+    "source": "skills/walk-the-path/assets/inline.css"
+  },
+  "skills/so-walk-the-path/assets/inline.html": {
+    "executable": false,
+    "generated": "487adee612e636f3eca3903a09f86564cc1ce84f4ac60456dabb5fb6fe39d48f",
+    "sha256": "487adee612e636f3eca3903a09f86564cc1ce84f4ac60456dabb5fb6fe39d48f",
+    "source": "skills/walk-the-path/assets/inline.html"
+  },
+  "skills/so-walk-the-path/assets/inline.js": {
+    "executable": false,
+    "generated": "dc651f3af63df76c73b71c5b36d21a4730f26e21f3f8eee92a2298cf4905c7dc",
+    "sha256": "dc651f3af63df76c73b71c5b36d21a4730f26e21f3f8eee92a2298cf4905c7dc",
+    "source": "skills/walk-the-path/assets/inline.js"
+  },
+  "skills/so-walk-the-path/assets/model.js": {
+    "executable": false,
+    "generated": "26b390a652e3dc17a0b89da413d13bf64ceccff5142a8ca30695f5494ccb7de3",
+    "sha256": "26b390a652e3dc17a0b89da413d13bf64ceccff5142a8ca30695f5494ccb7de3",
+    "source": "skills/walk-the-path/assets/model.js"
+  },
+  "skills/so-walk-the-path/assets/playback.js": {
+    "executable": false,
+    "generated": "bc2d022b992389d9022ae342241e2bcb46447323c6dd51d62e1d8b0aa4e79b91",
+    "sha256": "bc2d022b992389d9022ae342241e2bcb46447323c6dd51d62e1d8b0aa4e79b91",
+    "source": "skills/walk-the-path/assets/playback.js"
+  },
+  "skills/so-walk-the-path/assets/replay.css": {
+    "executable": false,
+    "generated": "b0f94383e78776fccff0e5f3717a9de9ff4e4ec5700d27729aaceec41047c90f",
+    "sha256": "b0f94383e78776fccff0e5f3717a9de9ff4e4ec5700d27729aaceec41047c90f",
+    "source": "skills/walk-the-path/assets/replay.css"
+  },
+  "skills/so-walk-the-path/assets/replay.html": {
+    "executable": false,
+    "generated": "f1833b991a21c0567b9d69402a399e9d9572c95c2e43bc60b22fe2af0daf520c",
+    "sha256": "08fbe60f9869dd66cd739050ea5e25fa3d0031f9960cf17438be92519ea05c02",
+    "source": "skills/walk-the-path/assets/replay.html"
+  },
+  "skills/so-walk-the-path/assets/replay.js": {
+    "executable": false,
+    "generated": "8862471f4472e0443bb5805fef2d683d1daeeffc99dea8d1e17ee748b10ed9eb",
+    "sha256": "05c5e4971b0322676a53f1392fe697502270d23184e54c48429f0e0525e0542c",
+    "source": "skills/walk-the-path/assets/replay.js"
+  },
+  "skills/so-walk-the-path/scripts/playback.test.ts": {
+    "executable": false,
+    "generated": "05f74fc5967bc16e3b71b12fac390f53be1b748124fb339fcb2e77df1c7d7495",
+    "sha256": "05f74fc5967bc16e3b71b12fac390f53be1b748124fb339fcb2e77df1c7d7495",
+    "source": "skills/walk-the-path/scripts/playback.test.ts"
+  },
+  "skills/so-walk-the-path/scripts/replay.test.ts": {
+    "executable": false,
+    "generated": "9372aa87a5e0e24c33973870c2c6577d7b93017acefb996a3bb5919292c10419",
+    "sha256": "9372aa87a5e0e24c33973870c2c6577d7b93017acefb996a3bb5919292c10419",
+    "source": "skills/walk-the-path/scripts/replay.test.ts"
+  },
+  "skills/so-walk-the-path/scripts/replay.ts": {
+    "executable": false,
+    "generated": "447b98f06240d9a55da5bf2e8c8353f94fe6c03e56c3bc944c6a6a2dc6266759",
+    "sha256": "447b98f06240d9a55da5bf2e8c8353f94fe6c03e56c3bc944c6a6a2dc6266759",
+    "source": "skills/walk-the-path/scripts/replay.ts"
+  }
+}

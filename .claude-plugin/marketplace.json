@@ -1,0 +1,51 @@
+{
+  "name": "sflo-open-local",
+  "owner": {
+    "name": "Simonas Razminas",
+    "url": "https://github.com/simonasrazm"
+  },
+  "metadata": {
+    "description": "Professional skills for deep diagnosis, hard decisions, and reliable execution."
+  },
+  "plugins": [
+    {
+      "name": "sflo-open",
+      "source": "./",
+      "description": "Professional skills for deep diagnosis, hard decisions, and reliable execution.",
+      "category": "development",
+      "keywords": [
+        "skills",
+        "debugging",
+        "root-cause-analysis",
+        "decision-making",
+        "task-execution"
+      ],
+      "version": "1.0.1-rc.3",
+      "author": {
+        "name": "Simonas Razminas",
+        "url": "https://github.com/simonasrazm"
+      },
+      "license": "MIT",
+      "skills": [
+        "./skills/so-dig-deeper",
+        "./skills/so-dig-deeper-core",
+        "./skills/so-dig-deeper-probe",
+        "./skills/so-fast-shot",
+        "./skills/so-present-clearly",
+        "./skills/so-dev",
+        "./skills/so-domain-modeling",
+        "./skills/so-qa",
+        "./skills/so-ui-check",
+        "./skills/so-waydriver",
+        "./skills/so-security-check",
+        "./skills/sflo-open",
+        "./skills/so-skill-compressor",
+        "./skills/so-slop-sweep",
+        "./skills/smart-shot-open",
+        "./skills/so-retrospective",
+        "./skills/so-walk-the-path"
+      ],
+      "strict": false
+    }
+  ]
+}

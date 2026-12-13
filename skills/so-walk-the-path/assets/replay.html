@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SO Walk the Path · Journey replay</title>
+    <style>
+      /*REPLAY_STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="eyebrow">WALK THE PATH</span>
+        <h1>A community journey</h1>
+      </div>
+      <div class="format" id="format"></div>
+    </header>
+    <section class="goal-banner" aria-label="Destination at this step"><span class="eyebrow">DESTINATION · AT THIS MOMENT</span><div id="goal-prose"></div><details><summary>Destination history</summary><div id="goal-history"></div></details></section>
+    <main>
+      <section class="map-panel" aria-label="Journey map">
+        <div class="map-top">
+          <div>
+            <span class="eyebrow">THE ROUTE</span>
+            <p id="map-status">Select Play to follow the journey</p>
+          </div>
+          <button id="overview">Overview</button>
+        </div>
+        <div
+          id="viewport"
+          tabindex="0"
+          aria-label="Animated route. Arrow keys move between steps."
+        >
+          <div id="world">
+            <svg id="edges" aria-hidden="true"></svg>
+            <div id="nodes"></div>
+          </div>
+          <div class="map-key">
+            <span><i class="key-dot"></i> Reached</span
+            ><span>Selected answers form the route</span>
+          </div>
+        </div>
+        <div class="zoom">
+          <button id="zoom-out" aria-label="Zoom out">−</button
+          ><button id="focus">Follow step</button
+          ><button id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </section>
+      <aside class="detail">
+        <div class="eyebrow" id="step-count"></div>
+        <h2 id="step-title"></h2>
+        <p class="actor" id="actor"></p>
+        <div id="source-preview"></div>
+        <div id="facts"></div>
+        <section class="destinations">
+          <h3>Destinations at this step</h3>
+          <div id="destinations"></div>
+        </section>
+        <details id="sources">
+          <summary>Inspect original evidence</summary>
+          <div id="source-list"></div>
+        </details>
+        <details>
+          <summary>Timing and coverage</summary>
+          <div id="timing"></div>
+        </details>
+      </aside>
+    </main>
+    <footer>
+      <div class="transport">
+        <button id="previous" aria-label="Previous step">←</button
+        ><button id="play" class="primary">Play journey</button
+        ><button id="next" aria-label="Next step">→</button
+        ><span id="play-state" role="status">Paused</span
+        ><label
+          >Pause per step
+          <select id="dwell">
+            <option value="1800">Quick · 1.8s</option>
+            <option value="4000" selected>Read · 4s</option>
+            <option value="7000">Reflect · 7s</option>
+          </select></label
+        ><label
+          >Motion
+          <select id="motion">
+            <option value="850">Smooth</option>
+            <option value="1400">Slow</option>
+            <option value="0">Reduced</option>
+          </select></label
+        >
+      </div>
+      <div class="scrub-row">
+        <span id="position"></span
+        ><input
+          id="scrubber"
+          type="range"
+          min="0"
+          value="0"
+          aria-label="Journey step"
+        /><span id="total"></span>
+      </div>
+      <p class="coverage" id="coverage"></p>
+    </footer>
+    <script id="trail-data" type="application/json">
+      /*REPLAY_DATA*/
+    </script>
+    <script>
+      /*REPLAY_APP*/
+    </script>
+  </body>
+</html>
