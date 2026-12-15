@@ -126,7 +126,7 @@ def check():
     for p in files(ROOT / "skills"):
         if (
             p.suffix in (".md", ".yaml", ".ts", ".py", ".js", ".html")
-            and render(p.read_text()) != p.read_text()
+            and render(body := p.read_text(encoding="utf-8")) != body
         ):
             raise ValueError(f"Stale name in {p}")
     check_dependencies(ROOT / "skills")

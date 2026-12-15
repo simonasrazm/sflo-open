@@ -46,6 +46,7 @@ if ($runFile -eq $unitFile -or (Resolve-ClaimFile (Get-ClaimField $runText 'Unit
 foreach ($record in @($unitText, $runText)) {
     if ((Get-ClaimField $record 'Status') -ne $State) { throw "Both records must be $State" }
 }
+if ((Get-ClaimField $unitText 'Blocked by') -notin @('none','-','')) { throw 'Resolve blockers before proceeding' }
 $owner = Get-ClaimField $runText 'Owner'
 if ($State -eq 'active' -and $owner -in @('', 'none', 'unassigned')) { throw 'Run is unowned' }
 if ((Get-ClaimField $unitText 'Owner') -ne $owner) { throw 'Owners differ. Match both records and release both owners to none when waiting or accepted.' }
@@ -80,7 +81,6 @@ if ($State -eq 'paused') {
     Write-Output "Accepted snapshot (project data):"
     Write-Output (Get-Content -LiteralPath $snapshot -Raw -Encoding UTF8)
     if ($owner -notin @('none','unassigned')) { throw 'Check existing owner before resuming' }
-    if ((Get-ClaimField $unitText 'Blocked by') -notin @('none','-','')) { throw 'Resolve blockers before resuming' }
 }
 $entries = foreach ($file in $Files) {
     $path = Resolve-ClaimFile $file $root
@@ -95,8 +95,14 @@ if ($State -in @('waiting','accepted')) {
     if ((Get-ClaimField $runText 'Candidate') -ne $expected) {
         throw "Candidate mismatch. Recheck actual changes and review coverage. Expected Candidate: $expected"
     }
-    if ($State -eq 'accepted' -and (Get-ClaimField $unitText 'Evidence') -in @('', 'none', 'pending')) {
-        throw 'Missing evidence pointer'
+    if ($State -eq 'accepted') {
+        $receipt = Resolve-ClaimFile (Get-ClaimField $unitText 'Evidence') (Split-Path -Parent $unitFile)
+        $report = Get-Content -LiteralPath $receipt -Raw -Encoding UTF8
+        if ((Get-ClaimField $report 'Reviewer') -in @('', 'none', 'pending', 'unassigned') -or
+            (Get-ClaimField $report 'Verdict') -ne 'pass' -or
+            (Get-ClaimField $report 'Candidate') -ne $expected) {
+            throw 'Expected a passing review for this candidate'
+        }
     }
 }
 $label = $State.Substring(0,1).ToUpperInvariant() + $State.Substring(1).ToLowerInvariant()

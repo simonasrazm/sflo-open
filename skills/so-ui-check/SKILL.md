@@ -7,6 +7,8 @@ description: Independently verify visual presentation and interaction in the for
 
 First identify the candidate and the actual viewing conditions that matter. For each required state, pair rendered evidence with what you observed. Mark missing states unverified. For a Waydriver handoff, return the candidate and evidence paths to the conductor without claiming another unit.
 
+When the current reviewer cannot see rendered output, save the relevant states and viewing conditions and hand them to an available vision-capable reviewer. If none is available, mark visual acceptance open and request the missing inspection. Pixel statistics, DOM checks and screenshots nobody inspected cannot establish visual quality. Continue independent interaction checks.
+
 Review how the output communicates and supports its intended use. Judge hierarchy, legibility, labels, visual relationships and navigation or interaction where present. Apply the relevant design system, template or host-product conventions.
 
 Inspect the output in its delivered medium and viewing conditions. Source alone cannot prove appearance, interaction, accessibility or medium fit. Use a renderer or viewer appropriate to that medium and retain rendered evidence; exercise interaction where the output supports it.

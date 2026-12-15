@@ -1,6 +1,6 @@
 # SFLO Open
 
-Use `sflo-open` to carry a problem from discovery through execution, independent checks and repair. A well-defined task stays in one ticket. Decisions or dependencies that need coordination use a durable work map.
+Use `sflo-open` to carry a problem from discovery through execution, independent checks and repair. Use one ticket for a surgical change. Map unresolved decisions, independently claimable units and dependencies before selecting the next delivery unit.
 
 ```text
 Use sflo-open to fix the duplicate submission bug.

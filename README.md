@@ -22,7 +22,9 @@ Keep the sibling layout and review conflicts before replacing existing files. St
 
 ## Tracking
 
-A clear, authorized task with one verifiable outcome uses one ticket. Coordinated work adds a linked execution run. Resuming an existing run keeps its original ticket and contract.
+A surgical change stays in one ticket when its target, authority, boundaries and proof are clear. For dependent or independently claimable work, unresolved decisions or work spanning contexts, use a decision map and a delivery map. Claim one ready unit at a time. Resume existing runs with their original ticket and contract.
+
+[Exercise routing and recovery in OpenCode](evaluation/routing.md).
 
 ### Windows
 

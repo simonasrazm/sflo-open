@@ -42,6 +42,9 @@ try {
     Write-Fixture $files[1] 'abc123'
     $candidate = (& $Verifier -Unit $u -Files $files)[0]
     if ($candidate -ne 'Candidate: item.txt BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD | test item.txt 6ca13d52ca70c883e0f0bb101e425a89e8624de51db2d2392593af6a84118090') { throw 'Incorrect candidate' }
+    $review = "Reviewer: independent-qa`r`nVerdict: pass`r`n$candidate`r`n"
+    Write-Fixture 'review.md' $review
+    Test-Rejection $u ($unit.Replace('Blocked by: none','Blocked by: dependency'))
     foreach ($state in @('paused','waiting','accepted')) {
         $nextUnit = $unit.Replace('active',$state).Replace('local','none')
         $nextRun = $run.Replace('active',$state).Replace('local','none')
@@ -69,15 +72,21 @@ try {
             Test-Rejection $r ($nextRun.Replace('Owner: none','Owner: markdown') + "$candidate`r`n") $state
             Write-Fixture $u $validUnit
         }
-        if ($state -eq 'accepted') { Test-Rejection $u $nextUnit $state }
+        if ($state -eq 'accepted') {
+            Test-Rejection $u $nextUnit $state
+            Test-Rejection $u ($validUnit.Replace('review.md','missing.md')) $state
+            Test-Rejection 'review.md' ($review.Replace('pass','fail')) $state
+            Test-Rejection 'review.md' ($review.Replace('independent-qa','')) $state
+            Test-Rejection 'review.md' ($review.Replace('item.txt','other.txt')) $state
+        }
     }
     Test-Rejection $files[0] 'mutated product' 'accepted'
     Test-Rejection $files[1] 'mutated test' 'accepted'
     Test-Rejection $r ($nextRun + $candidate.Split('|')[0]) 'accepted'
-    Write-Output 'PASS: six positive and twenty-four negative checks'
+    Write-Output 'PASS: six positive and twenty-nine negative checks'
 } finally {
     Pop-Location
-    foreach ($path in @($u,$r,$c,$files[0],$files[1])) {
+    foreach ($path in @($u,$r,$c,$files[0],$files[1],'review.md')) {
         $file = Join-Path $work $path
         if ([IO.File]::Exists($file)) { [IO.File]::Delete($file) }
     }

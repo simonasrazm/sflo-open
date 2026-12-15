@@ -19,6 +19,8 @@ Build in vertical slices. For code, repeat this cycle:
 2. Implement that behavior through its required layers and run the check to establish the pass.
 3. Use that working slice to choose the next behavior test.
 
+For interactive changes, compare the instructions shown to the person with the actual controls. Exercise advertised inputs through the delivered interface, including the first transition. Use a test seam for otherwise hard-to-reach state. Do not count direct state changes as proof of interaction.
+
 Pair each edit with its check in one tool invocation when sequential execution is supported; inspect the result before the next cycle.
 
 For changed executable behavior, include focused mutation testing in this inner loop. Select the changed or test-affected functions/files, run a fresh passing baseline, and use surviving behavior changes to find missing assertions. Preserve equivalent mutants and undecided contracts as explicit findings. Compiler failures, timeouts and stale cached kills do not establish assertion sensitivity. When tooling is unsupported or the agreed runtime budget is exhausted, report that gap with the candidate instead of crediting a pass. Use [change-focused confidence checks](references/change-confidence.md) for pinned tooling, Swift support, diff-based CRAP and evidence contracts.

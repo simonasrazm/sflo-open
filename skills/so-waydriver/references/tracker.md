@@ -6,7 +6,13 @@ Prefer the project's configured issue tracker and its native child, dependency, 
 
 Before creating tickets in a shared tracker, establish the intended tracking location from explicit configuration or relevant existing work and ownership. Record the evidence connecting this effort to that location. When investigation leaves plausible alternatives unresolved, ask the person where the effort belongs and keep proposed tickets locally until answered. Bind the established location to its intended account/tenant, project or repository, and visibility. Verify native IDs and actual states rather than treating a local label mapping as a tracker mutation.
 
-## Well-defined tasks
+## Route before claiming
+
+Apply [route selection](../SKILL.md#choose-the-route-before-claiming). Record the reason in the ticket or map. For a surgical change, use the ticket below. For a work graph, use **Coordinated work** even if only one unit is ready. A decision ticket answers a question. A delivery unit changes what someone can do. A test seam or reviewer supplies evidence within a unit.
+
+If a ticket grew beyond its acceptance, retain its history and link the maps. Reconcile existing files and failures before mapping the remaining work. Preserve prior contracts and runs. Do not silently narrow an existing contract to fit the first slice.
+
+## Surgical changes
 
 Use one ticket in the configured tracker or `.scratch/<effort>/delivery/NN-<slug>.md`. Keep status, acceptance, candidate and evidence together there through closure. When durable coordination becomes necessary, link the run from that ticket and follow the workflow below.
 
@@ -33,7 +39,13 @@ Without configured tracker operations, use:
 
 ### Fresh local claim
 
-For a fresh unblocked unit with Python 3 available, from the verified target root run [claim.py](../scripts/claim.py) with literal, safely quoted arguments.
+Use the target root as the working directory for every command, even when it is nested inside another checkout. Under that root:
+
+1. In `.scratch/<effort>/map.md` link `[Delivery](delivery.md)` and each decision ticket, e.g. `[Choose the medium](issues/01-medium.md)`. Use a plain `Type:` field with Grilling, Research, Prototype or Task. Leave imprecise fog in the map.
+2. In the same folder's `delivery.md`, link the intended unit, e.g. `[First interaction](delivery/01-interaction.md)`. For each visible unit state the observable result and what blocks it. Explain what would be lost by making the first slice smaller. Use a plain `Planned: <later outcome, acceptance and dependencies>` line for each unclaimed successor. Replace that line with its unit link at claim time. Let the helper create the unit file. If only one unit is visible and none is planned, explain `One unit: <why acceptance is indivisible and what requires a run>`. One ready unit or one artifact is insufficient.
+3. Check these relative links before claiming. The helper rejects missing links before writing. Without Python, check them manually. After claiming, follow the links from the decision map to the saved unit, mark the unit active and remove it from the unclaimed frontier.
+
+For a fresh unblocked unit with Python 3 available (including `py -3` on Windows), from the verified target root run [claim.py](../scripts/claim.py) with literal, safely quoted arguments.
 
 ```sh
 python3 /resolved/path/to/claim.py "$PWD" effort NN-slug owner 'Accepted requirements and boundaries'

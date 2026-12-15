@@ -11,17 +11,41 @@ Respect read-only and file limits. For advice, skip delivery tracking. For imple
 
 Check the target root, even without Git. Example projects stay read-only. Read both references together **before any write**. From the skill location resolve `R` to the directory containing [tracker.md](../so-waydriver/references/tracker.md) and [execution-runs.md](../so-waydriver/references/execution-runs.md). Use two file reads, or `cat "$R/tracker.md" "$R/execution-runs.md"` in a POSIX shell. Require both headings, “Tracker Operations” and “Execution runs”.
 
-**One ticket.** If the action is clear, authorized and verifiable as one unit, with no linked run or coordination needs, claim or resume one ticket. Check its owner and blockers, record acceptance and reread it before editing. Preserve unrelated target fields. Keep the candidate, checks and independent reviewer’s exact probe and result there. Reread after closure. Skip the paired steps below. Promote the same ticket if coordination becomes necessary.
+### Choose the route before claiming
 
-**Linked run.** For coordinated work or any existing linked run, continue here. Keep the original pair on resume.
+Apply [discovery](../so-waydriver/references/discovery.md). What must the person be able to do or experience? What decisions could change that result? What could be delivered and accepted independently? Use `smart-shot-open` for material intent or quality ambiguity before freezing acceptance. Familiar work can still have an unclear destination.
 
-1. **Paused pair found? No writes yet.** Check ownership, blockers and evidence. On Windows run [verify_pair.ps1](../so-waydriver/scripts/verify_pair.ps1) now: `& '<script path>' -Unit '<unit file path>' -State paused`. Require `Paused pair verified`. Elsewhere recompute and compare the saved contract digest. Reading a snapshot alone is insufficient. Only then change both statuses to `active` with the current owner. Preserve paths and evidence.
-2. Only for a new unit, follow the tracker’s claim procedure. Check what must stay unchanged against the target, transferring only requested fields from any example.
+**Standalone decision or research.** With no independently claimable units or dependencies, apply discovery directly. The accepted answer closes the question. Skip delivery tracking and execution runs.
+
+**Work graph.** Use `so-waydriver` for independently claimable or dependent units, unresolved implementation fog, durable decisions or work spanning contexts. One artifact, one executor or one ready unit does not establish a surgical change.
+
+1. Chart the destination, consequential questions and remaining fog in the decision map. Resolve enough to expose the frontier. Distinguish assumptions from the person's commitments.
+2. In the delivery map, give each visible vertical change its observable acceptance and real blockers. Several checks or repairs can support the same outcome. Keep tests and reviews with the behavior they check. Do not invent units to meet a count.
+3. Check every material requirement against a unit or an open decision. Include blocked work, how the parts will be exercised together and how qualitative expectations will be judged in use. Justify each dependency by what the next unit actually needs. If none is ready, advance discovery.
+4. **Before claiming, challenge the first unit.** What is the earliest observable result that tests the defining quality in use? Keep the first meaningful interaction distinct from completing a whole journey when each can be judged separately. Remove each behavior in turn. If that result still works, move the behavior to a later unit with its own acceptance or group it with related work. If the quality changes the design, test it in that first slice or resolve it through a Prototype decision first. Do not build the whole functional core and postpone the defining quality.
+5. Claim one ready unit via **Linked run**. Update the delivery map immediately. The active unit has an owner and is no longer on the unclaimed frontier. A verified claim does not extend the requested scope. Stop at a requested tracking boundary.
+
+**Surgical change.** This is an implicit one-unit graph. Use one ticket without separate maps or a run only when you can identify the cause or specified change, target, authority, boundaries and proof of one coherent outcome, with no graph condition or existing run. Check ownership and blockers, claim the ticket, save acceptance and reread it. Preserve unrelated fields. Skip linked-pair operations. Keep candidate, checks and the independent reviewer’s exact probe and result in the ticket. Reread after closure.
+
+### Claim or resume
+
+On resume, inspect existing claims before any write. Preserve their identity and evidence. Reconcile the maps after verifying the binding.
+
+**Linked run.** For a graph unit or any existing linked run, continue here. Keep the original pair on resume. The commands below apply to local Markdown records. For native trackers check equivalent ownership, links and contract identity directly.
+
+1. **Paused pair found? No writes yet.** Check ownership, blockers and evidence. On Windows run [verify_pair.ps1](../so-waydriver/scripts/verify_pair.ps1) now: `& '<script path>' -Unit '<unit file path>' -State paused`. Require `Paused pair verified`. Elsewhere use the Python verifier in step 3 with `--state paused`. Reading a snapshot alone is insufficient. Only then change both statuses to `active` with the current owner. Preserve paths and evidence.
+2. For a new local unit use the tracker’s claim procedure. From the target root, follow `.scratch/<effort>/map.md` → `delivery.md` → `delivery/NN-<slug>.md`. Verify the run is at project-root `.scratch/.sflo/NN-<slug>/run.md`. Preserve historical paths on resume. Check what must stay unchanged against the target, transferring only requested fields from any example.
 3. **Stop before editing the deliverable.** After the last record write, verify from the target root in a separate tool call. Windows PowerShell: run the same verifier as `& '<script path>' -Unit '<unit file path>'` without Python. Elsewhere run [verify_pair.py](../so-waydriver/scripts/verify_pair.py) with the unit, run and snapshot file paths. Require `Active pair verified` and the matching SHA-256. A skip or error blocks editing. If no compatible helper is available, read both saved files together and independently recompute the snapshot hash. Check active statuses, ownership, reciprocal paths and digest before proceeding.
 
-**After editing**, hash every changed deliverable and test. On Windows run step 3 again with `-Files @('file1','file2')` using the actual changed paths. Save its exact `Candidate:` line in the run alongside observed checks. Set both records to `waiting` with `Next: independent review`. Only a fresh reviewer passing that hash permits `accepted`. Link their verdict under `Evidence:` in the unit.
+**Software, both routes.** Before the first product edit, read [SO Dev](../so-dev/SKILL.md) and the saved claim together. Establish a failing behavior check or the observable failure when a test is infeasible. Exercise the first usable slice through normal controls before expanding it. For visual acceptance, establish who can inspect the rendered result early. Follow [SO UI Check](../so-ui-check/SKILL.md) if the current model cannot see it.
 
-**Last action after every status change**, including acceptance after a reviewer returns: reread both saved records together. On Windows use the same `-Files` list plus `-State waiting` or `-State accepted` after the final write. Repair mismatches before reporting. A prior check expires on either record write.
+**Both routes.** At each working slice and failed acceptance check, save candidate identity, observed result and next action in the ticket or run before continuing. On interruption compare actual changes with the checkpoint, recover missing evidence and repeat only unfinished or invalidated checks. A failed or interrupted review stays open.
+
+**Linked unit review.** For local files repeat step 3 with all changed deliverables and tests (`-Files @('file1','file2')` or Python `--files file1 file2`). Save the exact `Candidate:` line. For other outcomes identify the revision or observed state and retain direct evidence in the appropriate medium. Set both records to `waiting`, release both owners to `none` and record `Next: independent review`. Require a fresh passing review of that candidate before acceptance. Link the report under `Evidence:` in the unit.
+
+**Before closure**, freeze the candidate and obtain a fresh [SO QA](../so-qa/SKILL.md) report for software. Check the original request, actual candidate and each applicable verdict. If review is unavailable, persist the exact missing check and next owner, leave the unit waiting and continue independent work.
+
+**Last action after every linked status change**, including acceptance after a reviewer returns: reread both saved records together. For local file candidates use the same file list with `-State waiting` or `-State accepted` (Python `--state`). Repair mismatches before reporting. A prior check expires on either record write.
 
 
 Own the destination. Set acceptance from the intended effect, the person's context, and demonstrated leading practice in the relevant field; identify the observable qualities that make those examples strong and test the result against them. Investigate emerging approaches when they offer a credible improvement. Keep each increment small enough to execute and evaluate with professional depth.
@@ -38,15 +62,13 @@ Apply [autonomous discovery](../so-waydriver/references/discovery.md) to consequ
 
 Read required guidance in bounded sections and recover truncated passages.
 
-Treat work as a well-defined task when the request or verified evidence makes the action clear, authority is established and the result can be verified as one unit. Claim [one ticket](../so-waydriver/references/tracker.md#well-defined-tasks) before implementation. Batch reads for the current role and applicable risks. For software, use `so-dev` then fresh `so-qa`. Limit the handoff to the request, constraints, frozen candidate, relevant paths, checks and proposed reply. Close once the ticket holds independent acceptance and reproducible evidence, including the reviewer’s exact probe and result.
+Limit the handoff to the request, constraints, frozen candidate, relevant paths, checks and proposed reply.
 
 For work beyond a single ticket, before answering each new prompt or making an affected change, retrieve and read the current requirements and decision records relevant to the requested outcome and its acceptance boundaries. Apply this on resumed work as well as initial work. Reconcile the prompt with those records.
 
-For a standalone decision or research question, the accepted discovery answer completes the work.
-
 Apply [decision trail capture](../so-waydriver/references/decision-trail.md) to reached questions, answers and journey events, including direct work. Preserve follow-up changes and additional destinations without inventing questions on untaken branches. Use the existing effort or task record home; capture does not require a separate map or a delivery run.
 
-For multiple dependent units, independently claimable work, or implementation with unresolved fog, durable decisions or context-spanning work, invoke `so-waydriver`. It owns the work graph, frontier, decision records, tracker state and resumption. Promote direct work into that state if discovery exposes this topology.
+If discovery exposes a graph condition mid-task, stop expanding the ticket. Preserve its evidence and promote it through [SO Waydriver](../so-waydriver/SKILL.md) before the next edit.
 
 When previous SFLO project knowledge exists, read [migration](references/migration.md) before creating new durable documentation.
 

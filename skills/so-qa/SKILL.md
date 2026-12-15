@@ -5,7 +5,7 @@ description: Independently verify a frozen candidate through fast, vertical-slic
 
 # SO QA
 
-For a Waydriver review, use the supplied unit, contract and frozen candidate. Report a mismatch as a coverage gap before asserting a verdict. Save the requested receipt at the assigned path and return its location to the conductor. Leave run updates and product repairs to their owners. Standalone review needs no new delivery run.
+For a Waydriver review, use the supplied unit, contract and frozen candidate. Report a mismatch as a coverage gap before asserting a verdict. For a linked local run use the [review receipt fields](../so-waydriver/references/execution-runs.md#local-review-receipt). Save the requested receipt at the assigned path and return its location to the conductor. Leave run updates and product repairs to their owners. Standalone review needs no new delivery run.
 
 Establish the deliverable under review from the supplied acceptance and candidate evidence before choosing or loading specialist checks.
 
@@ -13,7 +13,7 @@ Protect the product and improve the next decision. Inspect a frozen candidate wi
 
 Independent acceptance starts in a fresh context with the accepted contract, candidate identity, and relevant project constraints, without inherited builder conversation or rationale. A review performed in the builder's context remains self-verification.
 
-For a well-defined task, derive valid inputs and precision from the contract and types. Check the general rule and preserved behavior against an independent expectation. Where practical, sweep combinations at each boundary and its nearest valid neighbors.
+For a surgical change, derive valid inputs and precision from the contract and types. Check the general rule and preserved behavior against an independent expectation. Where practical, sweep combinations at each boundary and its nearest valid neighbors.
 
 Preserve each verifier-chosen probe as a complete executable command or link its saved file with the invocation and result.
 

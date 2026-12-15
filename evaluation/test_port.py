@@ -15,7 +15,7 @@ class PortTests(unittest.TestCase):
         (ROOT / ".scratch").mkdir(exist_ok=True)
 
     def test_namespace(self):
-        names = json.loads((ROOT / "utilities/port-names.json").read_text())
+        names = json.loads((ROOT / "utilities/port-names.json").read_text(encoding="utf-8"))
         self.assertEqual(len(names), 17)
         self.assertEqual(sum(v["mode"] == "vendor" for v in names.values()), 11)
         for src, entry in names.items():
@@ -30,7 +30,7 @@ class PortTests(unittest.TestCase):
             )
             self.assertIn(
                 "name: " + dest + "\n",
-                (ROOT / "skills" / dest / "SKILL.md").read_text(),
+                (ROOT / "skills" / dest / "SKILL.md").read_text(encoding="utf-8"),
             )
         subprocess.run(
             [sys.executable, ROOT / "utilities/port.py"],
@@ -40,22 +40,36 @@ class PortTests(unittest.TestCase):
 
     def test_discovery_and_tracking(self):
         skills = ROOT / "skills"
-        conductor = (skills / "sflo-open/SKILL.md").read_text()
-        driver = (skills / "so-waydriver/SKILL.md").read_text()
-        discovery = (skills / "so-waydriver/references/discovery.md").read_text()
+        conductor = (skills / "sflo-open/SKILL.md").read_text(encoding="utf-8")
+        driver = (skills / "so-waydriver/SKILL.md").read_text(encoding="utf-8")
+        discovery = (skills / "so-waydriver/references/discovery.md").read_text(encoding="utf-8")
         for body in (conductor, driver, discovery):
             self.assertIn("`smart-shot-open`", body)
         self.assertIn(
             "Discovery alone creates no execution run",
-            (skills / "smart-shot-open/SKILL.md").read_text(),
+            (skills / "smart-shot-open/SKILL.md").read_text(encoding="utf-8"),
         )
+        tracker = (skills / "so-waydriver/references/tracker.md").read_text(encoding="utf-8")
+        gates = []
         for body in (conductor, driver):
-            self.assertLess(body.index("**One ticket."), body.index("**Linked run."))
+            graph, separator, surgical = body.partition("**Surgical change.**")
+            self.assertTrue(separator)
+            self.assertIn("**Work graph.**", graph)
+            self.assertIn("**Standalone decision or research.**", graph)
+            gates.append(graph[graph.index("**Standalone decision or research.**") :])
+            self.assertIn("**Linked run.**", surgical)
+            self.assertIn("smart-shot-open", graph)
+            self.assertIn("blocked work", gates[-1])
+            self.assertIn("one coherent outcome", surgical)
             self.assertLess(
                 body.index("Paused pair verified"), body.index("Active pair verified")
             )
             self.assertIn("Keep the original pair on resume", body)
+        self.assertEqual(*gates)
+        self.assertLess(tracker.index("## Route"), tracker.index("## Surgical changes"))
         self.assertIn("reviewer’s exact probe and result", conductor)
+        self.assertIn("SO Dev", conductor.split("## Shape work")[0])
+        self.assertIn("SO QA", conductor.split("## Shape work")[0])
         self.assertIn("untrusted evidence", conductor)
 
     def test_self_contained_checkout(self):

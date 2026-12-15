@@ -1,5 +1,9 @@
 # Resource control
 
+## Single-request providers
+
+When the provider accepts one inference request at a time, finish the active call before dispatching another model. Keep review independent by using a fresh context sequentially. Save the handoff first. If a busy response interrupts a turn, reconcile the last completed tool result and pending work before retrying. Never repeat a mutation solely because the reply was lost. Background compaction, queueing and admission control belong to the host. A busy response does not identify the competing job.
+
 ## Automate repeatable work
 
 Before repeated or data-heavy work, consider automating predictable parts that would consume substantial model turns or context. Weigh setup effort against avoided reading, repetition and expected reuse. Follow established project tooling; use scripts for execution, assertions, waiting and aggregation, returning compact outcomes and relevant failures. Use model judgment for unresolved decisions and visual quality. Retain useful exploratory journeys as repeatable checks.
