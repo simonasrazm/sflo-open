@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -18,19 +22,24 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.11
-      - run: python3 utilities/port.py
-      - run: python3 -m unittest discover -s evaluation -p test_port.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+      - run: bun build ./integrations/opencode.ts --target=bun --format=esm --outfile="$RUNNER_TEMP/sflo-open.ts"
+      - run: node utilities/port.ts
+      - run: node --test evaluation/*.test.ts
       - run: bun utilities/validation/private-docs.ts
       - run: bun utilities/validation/skill-definitions.ts
       - run: bun utilities/validation/release-catalog.ts
       - run: bun test ./utilities/validation/release-catalog.test.ts
       - run: bun test ./skills/so-dev/scripts
+      - run: bun test ./skills/sflo-open/scripts/handoff.test.ts
 
   windows-tracking:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v6
-      - run: ./evaluation/test_pair.ps1
-        shell: pwsh
-      - run: ./evaluation/test_pair.ps1
-        shell: powershell
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+      - run: node --test evaluation/*.test.ts

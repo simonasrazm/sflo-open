@@ -12,6 +12,7 @@ Reserve a new directory exclusively before writing it. An existing path belongs 
 Executor: markdown
 Unit: <project-relative unit path or canonical tracker URL>
 Contract: <accepted revision or sha256 followed by project-relative snapshot path>
+Discovery: <number of decision and open lines for this unit in map.md, new local claims only>
 
 ## Execution
 
@@ -26,9 +27,11 @@ Resources: <applicable policy and checkpoint; usage receipt/inventory link or un
 <candidate → observed check/evidence → repair → new candidate>
 ```
 
-At claim and closure, follow the stored unit → run → unit links and verify the accepted contract identity. On continuation, resolve the current owner, candidate and evidence before claiming work. Keep a pending question linked from the unit and run; when its answer arrives, reconcile the answer with acceptance and decisions, resolve the waiting item and resume the newly unblocked frontier. A changed contract starts a new run linked to its predecessor; retain previous evidence with its original scope. Final acceptance links the accepted candidate and independent verdicts back from the unit. After the last acceptance write, read back the unit and run together. On Windows use [verify_pair.ps1](../scripts/verify_pair.ps1) with `-Unit <unit file> -State accepted -Files <same file list>`. Compare the list to the actual change set, including tests. Omitted files are outside the check. For deleted files or non-file candidates, verify the revision and its full diff manually.
+At claim and closure, follow the stored unit → run → unit links and verify the accepted contract identity. On continuation, resolve the current owner, candidate and evidence before claiming work. Keep a pending question linked from the unit and run; when its answer arrives, reconcile the answer with acceptance and decisions, resolve the waiting item and resume the newly unblocked frontier. A changed contract starts a new run linked to its predecessor; retain previous evidence with its original scope. Final acceptance links the accepted candidate and independent verdicts back from the unit. After the last acceptance write, read back the unit and run together. Run [verify_pair.ts](../scripts/verify_pair.ts) with `node <verifier> <unit-file> --state accepted --files <same file list>`. Compare the list to the actual change set, including tests. The verifier checks that each declared `Test:` path is included. Check the actual change set for undeclared files yourself. For deleted files or non-file candidates, verify the revision and its full diff manually.
 
 ### Local review receipt
+
+For runs with `Discovery:`, resolve the unit’s open questions in [the decision map](tracker.md#fresh-local-claim) before acceptance. Reconcile each original question with the observed evidence even when the line count matches. A missing inspection keeps that criterion open.
 
 For local file acceptance, give the fresh reviewer the exact `Candidate:` line and an unused report path beside the run. The reviewer writes these fields once alongside the actual probes, results and coverage:
 
@@ -38,7 +41,7 @@ Candidate: <copy the verified file list and hashes>
 Verdict: pass
 ```
 
-Use `fail` for findings and `open` for missing evidence. Set the unit's `Evidence:` to the project-relative report path. For a remote review retain its source link in the local receipt. The verifier checks the binding. The conductor must still verify independence and read the results before accepting. Keep historical records unchanged.
+Use `fail` for findings and `open` for missing evidence. Set the unit's `Evidence:` to the project-relative report path. For a remote review retain its source link in the local receipt. The verifier checks the binding. The conductor must still verify independence and read the results before accepting. Keep historical records unchanged. If a receipt fails verification, have its author issue a corrected receipt or obtain fresh independent review. Changes to maintained tests invalidate the candidate too.
 
 ## Persist the repair loop
 

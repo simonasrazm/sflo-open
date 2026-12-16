@@ -5,7 +5,15 @@ description: Independently verify a frozen candidate through fast, vertical-slic
 
 # SO QA
 
-For a Waydriver review, use the supplied unit, contract and frozen candidate. Report a mismatch as a coverage gap before asserting a verdict. For a linked local run use the [review receipt fields](../so-waydriver/references/execution-runs.md#local-review-receipt). Save the requested receipt at the assigned path and return its location to the conductor. Leave run updates and product repairs to their owners. Standalone review needs no new delivery run.
+Keep tests isolated. Simulate external effects such as printing or sending before exercising their controls. Confirm the substitute is active in the actual page. If a native dialog opens or a call times out, stop interacting with that surface. Never send global keystrokes or guess which window has focus.
+
+Derive one distinguishing example from the original user request before reading planner examples or earlier verdicts. For limits, compute the last valid and first invalid inputs. If proposed acceptance contradicts the request, report a contract discrepancy to the conductor. Preserve a correct regression expectation and identify which delivered behavior, test or proposal needs repair. Reproduce the failure on the delivered path with the actual input method. A click on a different control cannot establish keyboard focus or announcements after redraw.
+
+For a Waydriver review, use the supplied unit, contract and frozen candidate. Report a mismatch as a coverage gap before asserting a verdict. For a linked local run use the [review receipt fields](../so-waydriver/references/execution-runs.md#local-review-receipt). Copy the entire verified `Candidate:` line verbatim, without adding an algorithm label. Save the receipt at the assigned path. Return its location. If a correction is needed, issue a new receipt after rechecking the binding. Leave run updates and product repairs to their owners. Standalone review needs no new delivery run.
+
+If acceptance depends on appearance, load [SO UI Check](../so-ui-check/SKILL.md) before the first probe. Require a named observer who saw the rendered states. If only measurements are available, report those checks separately and return an open verdict for that acceptance. A text-only reviewer can still complete functional QA. Request the missing visual verdict with exact replay steps through the conductor.
+
+Check the project as someone else receives it. Compare the candidate with actual changed sources, assets and regression tests, including new files outside Git. Run the exact documented command from the project root without relying on scratch or a live server. Confirm it runs the intended cases. Report a broken command even if another invocation succeeds. For a fresh project, exercise a clean copy of the maintained files when feasible. Missing reusable tests, an omitted changed test or a test of a copied algorithm is a coverage gap. Verify a representative domain rule through the shipped interface and a separate interaction through the delivered UI.
 
 Establish the deliverable under review from the supplied acceptance and candidate evidence before choosing or loading specialist checks.
 

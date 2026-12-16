@@ -26,9 +26,19 @@ A surgical change stays in one ticket when its target, authority, boundaries and
 
 [Exercise routing and recovery in OpenCode](evaluation/routing.md).
 
-### Windows
+### Long-running OpenCode projects
 
-Local Markdown tracking works without Python. [The PowerShell verifier](skills/so-waydriver/scripts/verify_pair.ps1) reads the unit, its linked run and the saved contract. It checks the active pair before edits and can recheck paused, waiting and accepted states. Run [the regression tests](evaluation/test_pair.ps1) with Windows PowerShell or PowerShell 7.
+The [optional factory runner](skills/sflo-open/references/factory.md) drives a new local web project across model turns. It records the work graph, stages the tests, invokes a trusted project checker, requests independent review and routes defects back to a fresh builder. Repeating the command after interruption reattaches to the saved OpenCode turn. A skill invocation alone cannot restart a finished chat.
+
+The runner requires an empty target, a brief, a compatible OpenCode service and an external checker. [Run the delivery benchmarks](evaluation/factory/README.md) for three worked examples.
+
+### IDE continuation and verification
+
+For [OpenCode and Pi](integrations/README.md), send `sflo: <request>` in the IDE with the normal attachments. The opt-in adapters keep work in the same conversation and continue a verified active unit after a successful turn. The [factory runner](skills/sflo-open/references/factory.md) provides separate supervision for explicitly commissioned builds.
+
+Use Node 22.18+ and the same [TypeScript verifier](skills/so-waydriver/scripts/verify_pair.ts) on every platform. From the project root run `node <verifier> <unit-file>`. Use `--state paused`, or `--state waiting` and `--state accepted` with `--files file1 file2` for later checks. The upstream skill compressor still ships its optional Python tool. It is outside the delivery runtime.
+
+See the [Qwen routing and review experiment](evaluation/qwen.md) for results and limits.
 
 ## Ownership
 
@@ -40,15 +50,15 @@ The other eleven directories are vendored outputs. Maintain their behavior once 
 
 This edition incorporates [upstream 0aee06d](https://github.com/simonasrazm/skills/commit/0aee06d68d265f8813455030c70ec03127def4d7) and additional work including Walk the Path. Use an up-to-date source checkout containing all eleven vendored skills. A checkout without Walk the Path cannot regenerate the full collection.
 
-Run from the root with Python 3.10+ and Git. Only the refresh command requires the upstream working tree. It includes non-ignored pending files, so review the diff before committing. Local edits to generated files and upstream removals stop the refresh.
+Run from the root with Node 22.18+ and Git. Only the refresh command requires the upstream working tree. It includes non-ignored pending files, so review the diff before committing. Local edits to generated files and upstream removals stop the refresh.
 
 ```sh
-python3 utilities/port.py refresh ../skills
+node utilities/port.ts refresh ../skills
 git diff -- skills utilities/port.lock.json
-python3 utilities/port.py
+node utilities/port.ts
 bun utilities/validation/skill-definitions.ts
 bun utilities/validation/release-catalog.ts
-python3 -m unittest discover -s evaluation
+node --test evaluation/*.test.ts
 ```
 
 If an upstream skill needs model-specific behavior, change its mode to `adapted` in the map and remove only its output entries from the lock file in the same commit. It then becomes a maintained port. Keep the original copyright notices.

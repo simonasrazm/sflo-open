@@ -8,7 +8,7 @@ Before creating tickets in a shared tracker, establish the intended tracking loc
 
 ## Route before claiming
 
-Apply [route selection](../SKILL.md#choose-the-route-before-claiming). Record the reason in the ticket or map. For a surgical change, use the ticket below. For a work graph, use **Coordinated work** even if only one unit is ready. A decision ticket answers a question. A delivery unit changes what someone can do. A test seam or reviewer supplies evidence within a unit.
+Apply [route selection](../SKILL.md#choose-the-route-before-claiming). Record the reason in the ticket or map. If two actions can be used separately, one consumes the other, or a defining behavior or quality still needs design, use Coordinated work. Delegated choices remain design work. For a surgical change, use the ticket below. For a work graph, use **Coordinated work** even if only one unit is ready. A decision ticket answers a question. A delivery unit changes what someone can do. A test seam or reviewer supplies evidence within a unit.
 
 If a ticket grew beyond its acceptance, retain its history and link the maps. Reconcile existing files and failures before mapping the remaining work. Preserve prior contracts and runs. Do not silently narrow an existing contract to fit the first slice.
 
@@ -43,20 +43,31 @@ Use the target root as the working directory for every command, even when it is 
 
 1. In `.scratch/<effort>/map.md` link `[Delivery](delivery.md)` and each decision ticket, e.g. `[Choose the medium](issues/01-medium.md)`. Use a plain `Type:` field with Grilling, Research, Prototype or Task. Leave imprecise fog in the map.
 2. In the same folder's `delivery.md`, link the intended unit, e.g. `[First interaction](delivery/01-interaction.md)`. For each visible unit state the observable result and what blocks it. Explain what would be lost by making the first slice smaller. Use a plain `Planned: <later outcome, acceptance and dependencies>` line for each unclaimed successor. Replace that line with its unit link at claim time. Let the helper create the unit file. If only one unit is visible and none is planned, explain `One unit: <why acceptance is indivisible and what requires a run>`. One ready unit or one artifact is insufficient.
-3. Check these relative links before claiming. The helper rejects missing links before writing. Without Python, check them manually. After claiming, follow the links from the decision map to the saved unit, mark the unit active and remove it from the unclaimed frontier.
+3. Check these relative links before claiming. The helper rejects missing links before writing. Without Node, check them manually. After claiming, follow the links from the decision map to the saved unit, mark the unit active and remove it from the unclaimed frontier.
 
-For a fresh unblocked unit with Python 3 available (including `py -3` on Windows), from the verified target root run [claim.py](../scripts/claim.py) with literal, safely quoted arguments.
+Before each fresh claim, append one plain line in `map.md` per material question affecting that unit. Repeat the same delivery key for all questions affecting that result. A research question or test has no delivery key of its own. For settled work cite the existing requirement or decision and its effect. Use links for longer evidence. Examples follow.
 
-```sh
-python3 /resolved/path/to/claim.py "$PWD" effort NN-slug owner 'Accepted requirements and boundaries'
+```text
+01-page | Decision: print at pocket size | Evidence: approved brief §2 | Effect: fit one entry per page
+01-page | Open: can readers separate the marks? | Probe: reader compares two marks in sunlight | Before: acceptance
 ```
 
-On collision or partial failure inspect the records before continuing. Without Python, reuse one key such as `02-update-hours` in both paths. Reserve the directory `.scratch/.sflo/KEY/` exclusively. Save immutable `contract.md` there and compute its actual SHA-256. Write two active records with reciprocal paths.
+Use `Before: claim` for uncertainty that changes scope, direction or acceptance criteria. Resolve it first. Reserve `Before: acceptance` for observations needing the slice. Exercise these as soon as possible. Replace each Open line with its Decision, Evidence and Effect when resolved. Revisit dependent units. Include these questions in the review. The helper checks structure and saves the line count in `Discovery:` in new runs. Judge coverage and evidence yourself. Apply the same checks manually without helpers. Preserve existing pairs.
+
+For a fresh unblocked unit with Node 22.18+, from the verified target root run [claim.ts](../scripts/claim.ts) with literal, safely quoted arguments. It reserves a unit and run and hashes the acceptance snapshot. Reading its source does not claim work. Use `--help` for syntax.
+
+```sh
+node /resolved/path/to/claim.ts "$PWD" effort NN-slug owner 'Accepted requirements and boundaries'
+```
+
+On collision or partial failure inspect the records before continuing. Without Node, reuse one key such as `02-update-hours` in both paths. Reserve the directory `.scratch/.sflo/KEY/` exclusively. Save immutable `contract.md` there and compute its actual SHA-256. Write two active records with reciprocal paths.
 
 - `.scratch/<effort>/delivery/KEY.md` contains Acceptance, Blocked by and Run. The map `delivery.md` cannot serve as this unit.
-- `.scratch/.sflo/KEY/run.md` contains Unit, Contract (digest and snapshot path) and the execution fields.
+- `.scratch/.sflo/KEY/run.md` contains Unit, Contract (digest and snapshot path), Discovery (decision line count for this unit) and the execution fields.
 
-Windows without Python: use PowerShell `New-Item -ItemType Directory -ErrorAction Stop` without `-Force` for the new run directory. Hash saved files with `certutil.exe -hashfile "<file>" SHA256` or `Get-FileHash -Algorithm SHA256` if available. Use plain fields on separate lines, including `Run: <project-relative path>` in the unit and `Unit: <project-relative path>`, `Owner: <executor>`, `Contract: <64 hex digits> <project-relative path to contract.md>` in the run. Write matching Owner fields in both records. Set both to none when waiting or accepted. For new and resumed work, run [verify_pair.ps1](../scripts/verify_pair.ps1) with the unit file path after both writes. A successful write alone cannot establish an active pair.
+Use plain fields on separate lines, including `Run: <project-relative path>` in the unit and `Unit: <project-relative path>`, `Owner: <executor>`, `Contract: <64 hex digits> <project-relative path to contract.md>` and `Discovery: <number of lines for this unit in map.md>` in the new run. Write matching Owner fields in both records. Set both to none when waiting or accepted. For new and resumed work, run [verify_pair.ts](../scripts/verify_pair.ts) via Node with the unit file path after both writes. A successful write alone cannot establish an active pair.
+
+Maintain regression tests in the project's test suite (`tests/` for a new project). On the unit record one `Test: tests/example.test.js` line per changed test using its real project-relative path. Use only the path on that line. Put test commands and results on separate lines. Include each test in candidate verification. Reserve `.scratch/<effort>/probes/` for disposable experiments. If a suite already lives in scratch, preserve prior evidence and move maintained coverage into the project before the next review.
 
 Keep temporary files within the project. Without independent review use `Status: waiting` and `Next: independent review`.
 

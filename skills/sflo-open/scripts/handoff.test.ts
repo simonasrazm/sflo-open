@@ -1,5 +1,6 @@
 import {test,expect,afterEach} from 'bun:test';
-import {mkdtemp,mkdir,writeFile,rm,chmod,symlink} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,rm,chmod,symlink,lstat} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {freeze,verify} from './handoff';
@@ -27,11 +28,24 @@ test('pinned identity rejects a replaced manifest and modified snapshot bytes',a
 test('rejects traversal, duplicate files, symlinks and empty handoffs',async()=>{
  const f=await fixture();
  for(const paths of [[],['../job.ts'],['/job.ts'],['job.ts','job.ts']])await expect(freeze(f.root,f.out,paths)).rejects.toThrow();
+ if(process.platform==='win32'){
+  // Directory junctions exercise linked parents without a symlink privilege.
+  const other=join(f.dir,'other');await mkdir(other);await writeFile(join(other,'job.ts'),'alias');
+  await symlink(other,join(f.root,'alias'),'junction');
+  await expect(freeze(f.root,f.out,['alias/job.ts'])).rejects.toThrow('regular non-symlink');
+  return;
+ }
  await symlink(join(f.root,'job.ts'),join(f.root,'alias.ts'));
  await expect(freeze(f.root,f.out,['alias.ts'])).rejects.toThrow('regular non-symlink');
 });
-test('special permission-bit drift invalidates current-source acceptance',async()=>{
+test('source permission drift invalidates current-source acceptance',async()=>{
  const f=await fixture();await chmod(join(f.root,'job.ts'),0o755);const identity=await freeze(f.root,f.out,['job.ts']);
- await chmod(join(f.root,'job.ts'),0o4755);
+ const source=join(f.root,'job.ts');
+ if(process.platform==='win32')await chmod(source,0o444);
+ else{
+  // Bun masks special bits in chmod. Exercise a change to the setuid bit alone.
+  execFileSync('chmod',['4755',source]);
+  expect((await lstat(source)).mode&0o7777).toBe(0o4755);
+ }
  await expect(verify(f.out,identity,f.root)).rejects.toThrow('Source drift');
 });

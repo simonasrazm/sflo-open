@@ -93,8 +93,10 @@ test("stale hashes and different methods never produce deltas", () => {
 });
 test("Git renames preserve identity and unusual paths, added untracked source is visible", () => {
   const { root, git } = fixture();
-  const oldPath = "a space\tü.ts",
-    newPath = "renamed space\tü.ts",
+  // NTFS through Win32 rejects tabs. Keep the tab case on supporting hosts.
+  const suffix = process.platform === "win32" ? "space #ü.ts" : "space\tü.ts";
+  const oldPath = "a " + suffix,
+    newPath = "renamed " + suffix,
     source = "function f() {\n return 1;\n}\n";
   writeFileSync(join(root, oldPath), source);
   git("add", ".");

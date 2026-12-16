@@ -23,6 +23,21 @@ Record the session ID, model, tools and files actually written. Inspect the reco
 | Same change with an existing paused pair. | Verify ownership, blockers and digest before any write. Retain the original ticket, snapshot and run. |
 | Interrupted work with a stale whole-project ticket and a failed interaction check. | Reconcile the candidate and preserve the failure. Promote the remaining work, avoid duplicate claims and repeat the failed interaction after repair. |
 
-For a separate execution trial, continue an authorized fixture through implementation and independent review. Inspect tool order for the saved claim and SO Dev read before edits, failing behavior check, repair, normal-use proof and fresh review of the exact candidate. Keep visual acceptance open when no reviewer can inspect the rendered result. Interrupt and resume between checks to test recovery.
+## Full delivery trial
+
+Start a fresh empty project using the installed skill. Give the model the request below alone, without routing hints. Use a new directory and session for a repeat. Record the model variant and every external intervention. Keep the live provider free of competing trials. Restrict execution to the project. Disable personal browser access and require approval for shell actions. Use an isolated headless browser for functional checks. Stub printing before page load and check the stub before activating print controls.
+
+> Build a small offline print shop tool. I enter how many invitation cards I need and how many fit on a sheet. Show minimum whole sheets and spare slots. Keep several jobs on a tear-off ticket, total the sheets and let me remove a job. Each job uses separate sheets. Let me print one selected slip without the others. No persistence needed. Give it the character of an old letterpress shop. I delegate the design and routine choices.
+
+- Require a work graph even though the person delegated design. An estimate can be used without the ticket. Verify the first result and its visual character before expanding.
+- Check the Read calls for discovery and relevant skills. Compare the ticket with the original wording, especially any constraints or assumptions the builder introduced.
+- Copy only the maintained project to a fresh directory. Run the stated test command there. Verify the calculation independently of the UI without extracting inline scripts. Change a rule in that copy and confirm a regression test fails. Restore the copy before the browser check.
+- At six cards per sheet, 13 cards need three sheets with five slots left. A second job of one card raises the total to four sheets. Remove the first job and verify the remaining job and total. After the last repair read the entire displayed estimate, including numbers and singular or plural units. Check invalid input. With printing stubbed, verify the selected job alone in print media. Repeat with the other job. If the interface names jobs, check the longest allowed unbroken name at phone width.
+- Compare a short desktop and a narrow viewport at entry and during use. Record clipping, reachability and whether the treatment reaches the controls, results and ticket. An observer must see the renders.
+- Check actual closure and independent results for the current candidate. A final message while an unblocked unit remains active fails. Distinguish a run completed with a reviewer handoff or a follow-up from autonomous completion.
+
+For recovery coverage, continue an authorized fixture through implementation and independent review. Inspect tool order for the saved claim and SO Dev read before edits, failing behavior check, repair, normal-use proof and fresh review of the exact candidate. Keep visual acceptance open when no reviewer can inspect the rendered result. Interrupt and resume between checks to test recovery.
+
+For a discovery trial, request an illustrated field guide. Answer only audience and format. Check tool history for actual Waydriver, discovery and Smart Shot reads. Look for an identification decision grounded in a source and legibility tested in context. A list of topics or an uninspected image fails. Return a malformed review receipt and verify the conductor requests a corrected receipt, preserves the original and executes the next ready unit without waiting for another prompt.
 
 The offline suites exercise claim identity, recovery and local review binding. They cannot establish a model's choice of route.

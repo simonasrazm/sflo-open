@@ -5,43 +5,66 @@ description: Reusable control plane for discovering, mapping, coordinating, and 
 
 # SO Waydriver
 
-## Before the first edit or handoff
+## Select the scope
 
-Respect read-only and file limits. For advice, skip delivery tracking. For implementation or repair, inspect the target and any existing ticket first.
+**Plan from supplied information only.** If the user asks for a hypothetical plan or forbids tools, go directly to “Choose the route before claiming”. Return the requested result with any material assumptions. Stop there. Skip project preflight, tracking and execution. Never simulate tool calls. If actual project evidence is required but unavailable, name the gap.
 
-Check the target root, even without Git. Example projects stay read-only. Read both references together **before any write**. From the skill location resolve `R` to the directory containing [tracker.md](references/tracker.md) and [execution-runs.md](references/execution-runs.md). Use two file reads, or `cat "$R/tracker.md" "$R/execution-runs.md"` in a POSIX shell. Require both headings, “Tracker Operations” and “Execution runs”.
+## Project preflight
+
+Respect read-only and file limits. Inspect the target root, existing work and active claims. Keep reference projects read-only. For implementation or repair, **before choosing the route**, use the Read tool on [discovery](references/discovery.md), [tracker](references/tracker.md) and [execution runs](references/execution-runs.md). Reuse current reads. Check for “Tracker Operations” and “Execution runs” before writing.
+
+For work against a real project, include the applicable reads below when inspection is allowed. A read-only review permits inspection and forbids edits.
+
+| Request contains | Read before choosing the route | Use the result |
+|---|---|---|
+| A design brief, uncertain intent or interacting areas of expertise | [smart-shot-open](../smart-shot-open/SKILL.md) | Identify what could fail independently and how to observe it. Delegation decides who chooses. Discovery still applies even when no questions need asking. |
+| Calculations, business rules or state changes | [SO Domain Modeling](../so-domain-modeling/SKILL.md) | Work a distinguishing example through the rules. Name what must hold across changes. |
 
 ### Choose the route before claiming
 
-Apply [discovery](references/discovery.md). What must the person be able to do or experience? What decisions could change that result? What could be delivered and accepted independently? Use `smart-shot-open` for material intent or quality ambiguity before freezing acceptance. Familiar work can still have an unclear destination.
+First extract delivery units. Each is a coherent vertical change with observable acceptance. List only **result | depends on**. Include changed wording or behavior. Group steps that produce one usable result. When someone can independently go from A to B and from B to A, list both directions. Sharing one screen, formula or implementation does not merge them. A dependency consumes an earlier result. Follow the state across roles. An action on a submitted request needs the submission, even if a different person acts on it. An independent action on existing records needs no such edge. Keep implementation layers, design quality, validation, tests and QA with the result they qualify.
+
+Example for a polished journal with mood, text, sharing, searchable help and tests
+
+1. Save a note with mood and text | none
+2. Share a saved note | 1
+3. Search help | none
+
+Reading logs, removing timestamps and writing a summary file together produce one result. Changing an existing checkout label also gives one result.
+
+**Count the results before choosing the route. Two or more always use the work graph**, even with no dependencies. A quality target can require a decision ticket and a Prototype. Put its evidence in the first interaction. A later polish pass remains part of that acceptance. One result still requires a work graph when defining behavior or quality is unresolved, a durable decision is needed or the work spans contexts. A delegated choice still needs a decision. A single app, artifact or session can contain several units. When only an experience is named, propose the smallest meaningful interaction and the next distinct result it enables. Mark inferred behavior as an assumption and resolve the defining quality in the first interaction. Add a successor only if it has separate observable acceptance.
+
+For ambiguous actions, name the competing interpretations and what someone would observe under each. Resolve from evidence or ask about the consequential difference. Keep platform and packaging separate. A browser choice permits several local files.
 
 **Standalone decision or research.** With no independently claimable units or dependencies, apply discovery directly. The accepted answer closes the question. Skip delivery tracking and execution runs.
 
 **Work graph.** Use `so-waydriver` for independently claimable or dependent units, unresolved implementation fog, durable decisions or work spanning contexts. One artifact, one executor or one ready unit does not establish a surgical change.
 
-1. Chart the destination, consequential questions and remaining fog in the decision map. Resolve enough to expose the frontier. Distinguish assumptions from the person's commitments.
+1. Chart the destination, consequential questions and remaining fog in the decision map. Record the decision, evidence and effect for each material question, or the probe and what must wait. Name the first observable result. Use its delivery key on **every** decision line that affects it, e.g. `01-slug | Open: question | Probe: who checks what | Before: claim`. Several questions about that result share one key. Only another separately acceptable result gets a new unit. Resolve choices that shape acceptance before claiming. Keep an untested assumption open until observed.
 2. In the delivery map, give each visible vertical change its observable acceptance and real blockers. Several checks or repairs can support the same outcome. Keep tests and reviews with the behavior they check. Do not invent units to meet a count.
-3. Check every material requirement against a unit or an open decision. Include blocked work, how the parts will be exercised together and how qualitative expectations will be judged in use. Justify each dependency by what the next unit actually needs. If none is ready, advance discovery.
-4. **Before claiming, challenge the first unit.** What is the earliest observable result that tests the defining quality in use? Keep the first meaningful interaction distinct from completing a whole journey when each can be judged separately. Remove each behavior in turn. If that result still works, move the behavior to a later unit with its own acceptance or group it with related work. If the quality changes the design, test it in that first slice or resolve it through a Prototype decision first. Do not build the whole functional core and postpone the defining quality.
-5. Claim one ready unit via **Linked run**. Update the delivery map immediately. The active unit has an owner and is no longer on the unclaimed frontier. A verified claim does not extend the requested scope. Stop at a requested tracking boundary.
+3. Point to a specific unit or open decision for each requested action, especially what must happen after the first interaction. A mention in the destination alone leaves it unplanned. Include blocked work, how the parts will be exercised together and how qualitative expectations will be judged in use. Justify each dependency by what the next unit actually needs. If none is ready, advance discovery.
+4. **Before presenting a plan or claiming, challenge the first unit.** State the smallest result someone can use on its own and how they will judge the defining quality. Reconcile this with your proposed first unit. If you already identified a smaller usable outcome, make it first or explain what it cannot prove. Remove behaviors that can wait and group them into later units with their own acceptance. Test the defining quality in that first interaction or resolve it through a Prototype decision first.
+5. For a fresh Markdown claim, link the future ticket in delivery.md and let the claim helper create it. Never prewrite a placeholder. Claim one ready unit via **Linked run**. Update the delivery map immediately. The active unit has an owner and is no longer on the unclaimed frontier. A verified claim does not extend the requested scope. For implementation, begin the first check immediately. Stop here only at a requested tracking boundary.
 
-**Surgical change.** This is an implicit one-unit graph. Use one ticket without separate maps or a run only when you can identify the cause or specified change, target, authority, boundaries and proof of one coherent outcome, with no graph condition or existing run. Check ownership and blockers, claim the ticket, save acceptance and reread it. Preserve unrelated fields. Skip linked-pair operations. Keep candidate, checks and the independent reviewer’s exact probe and result in the ticket. Reread after closure.
+**Surgical change.** Only for one result with no remaining material fog. Identify the existing behavior and bounded delta, or a fully specified atomic addition. This is an implicit one-unit graph. Use one ticket without separate maps or a run only when you can identify the cause or specified change, target, authority, boundaries and proof of one coherent outcome, with no graph condition or existing run. Check ownership and blockers, claim the ticket, save acceptance and reread it. Preserve unrelated fields. Skip linked-pair operations. Keep candidate, checks and the independent reviewer’s exact probe and result in the ticket. Reread after closure.
 
 ### Claim or resume
 
-On resume, inspect existing claims before any write. Preserve their identity and evidence. Reconcile the maps after verifying the binding.
+On resume, check the original request against the route and existing claims before any write. Verify the binding. If a surgical ticket spans separate outcomes, preserve it and its evidence, link the remaining work into the graph and reconcile the maps before editing.
 
 **Linked run.** For a graph unit or any existing linked run, continue here. Keep the original pair on resume. The commands below apply to local Markdown records. For native trackers check equivalent ownership, links and contract identity directly.
 
-1. **Paused pair found? No writes yet.** Check ownership, blockers and evidence. On Windows run [verify_pair.ps1](scripts/verify_pair.ps1) now: `& '<script path>' -Unit '<unit file path>' -State paused`. Require `Paused pair verified`. Elsewhere use the Python verifier in step 3 with `--state paused`. Reading a snapshot alone is insufficient. Only then change both statuses to `active` with the current owner. Preserve paths and evidence.
+1. **Paused pair found? No writes yet.** Check ownership, blockers and evidence. Use the same verifier as step 3 with `--state paused`. Require `Paused pair verified`. Reading a snapshot alone is insufficient. Only then change both statuses to `active` with the current owner. Preserve paths and evidence.
 2. For a new local unit use the tracker’s claim procedure. From the target root, follow `.scratch/<effort>/map.md` → `delivery.md` → `delivery/NN-<slug>.md`. Verify the run is at project-root `.scratch/.sflo/NN-<slug>/run.md`. Preserve historical paths on resume. Check what must stay unchanged against the target, transferring only requested fields from any example.
-3. **Stop before editing the deliverable.** After the last record write, verify from the target root in a separate tool call. Windows PowerShell: run the same verifier as `& '<script path>' -Unit '<unit file path>'` without Python. Elsewhere run [verify_pair.py](scripts/verify_pair.py) with the unit, run and snapshot file paths. Require `Active pair verified` and the matching SHA-256. A skip or error blocks editing. If no compatible helper is available, read both saved files together and independently recompute the snapshot hash. Check active statuses, ownership, reciprocal paths and digest before proceeding.
+3. **Stop before editing the deliverable.** After the last record write, verify from the target root in a separate tool call. Use [verify_pair.ts](scripts/verify_pair.ts) with Node 22.18+ on all platforms. Run `node <verifier> <unit-file>` to follow the saved links. Require `Active pair verified` and the matching SHA-256. A skip or error blocks editing. If no compatible helper is available, read both saved files together and independently recompute the snapshot hash. Check active statuses, ownership, reciprocal paths and digest before proceeding.
 
 **Both routes.** At each working slice and failed acceptance check, save candidate identity, observed result and next action in the ticket or run before continuing. On interruption compare actual changes with the checkpoint, recover missing evidence and repeat only unfinished or invalidated checks. A failed or interrupted review stays open.
 
-**Linked unit review.** For local files repeat step 3 with all changed deliverables and tests (`-Files @('file1','file2')` or Python `--files file1 file2`). Save the exact `Candidate:` line. For other outcomes identify the revision or observed state and retain direct evidence in the appropriate medium. Set both records to `waiting`, release both owners to `none` and record `Next: independent review`. Require a fresh passing review of that candidate before acceptance. Link the report under `Evidence:` in the unit.
+**Linked unit review.** For local files repeat step 3 with all changed deliverables and tests (`--files file1 file2`). Include the project regression suite you changed. Reserve `.scratch` for records and temporary probes. If the helper rejects a test path, correct its location, rerun and include it. Give the reviewer the exact `Candidate:` line. Only the reviewer may correct their receipt. For other outcomes identify the revision or observed state and retain direct evidence in the appropriate medium. Set both records to `waiting`, release both owners to `none` and record `Next: independent review`. Require a fresh passing review of that candidate before acceptance. Link the report under `Evidence:` in the unit.
 
-**Last action after every linked status change**, including acceptance after a reviewer returns: reread both saved records together. For local file candidates use the same file list with `-State waiting` or `-State accepted` (Python `--state`). Repair mismatches before reporting. A prior check expires on either record write.
+**Last action after every linked status change**, including acceptance after a reviewer returns: reread both saved records together. For local file candidates use the same file list with `--state waiting` or `--state accepted`. Repair mismatches before reporting. A prior check expires on either record write.
+
+**After every review return or context change**, compare the original destination with accepted evidence. For a work graph, update both maps. Repair failures, resolve open probes and continue the next unblocked unit in the same request. An active claim is work to execute. Take the next tool action now. A unit receipt or a status update cannot close the destination. End only at the requested boundary, a verified destination or an evidenced blocker with no independent work left.
 
 
 A destination has arrived but the route is not fully visible. Chart only what can be seen, resolve the decisions that clear the fog, then drive acceptance-bearing work until the destination is reached or no safe route remains.
@@ -109,6 +132,6 @@ When starting or resuming a delivery unit, read [execution runs](references/exec
 
 Each context begins from the destination, frontier, active candidate, decisions, fog, blockers, and evidence, not replayed conversation. Claim before mutating and persist resolution before taking another unit.
 
-One mutation-bearing unit at a time is the focus invariant, not a forced session ending. A session may continue into the next safe frontier unit while context remains reliable. At a context boundary, leave enough state for a fresh executor to continue without guessing.
+One mutation-bearing unit at a time is the focus invariant, not a forced session ending. Continue into the next safe frontier unit while context remains reliable. At a context boundary, leave enough state for a fresh executor to continue without guessing.
 
 Drive until the destination has current acceptance evidence, every remaining route is blocked, or a consequential preference or authority decision cannot be derived safely. Ask a person only for that irreducible input; resume independent frontier work before and after the request when possible.
