@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { validateRelease } from './release-catalog';
@@ -41,7 +41,36 @@ test('checks links for every skill and ignores fenced examples', async () => {
   await writeFile(file, '```md\n[example](missing.md)\n```\n[skill](SKILL.md#section)');
   expect((await validateRelease(root)).links).toBe(1);
   await writeFile(file, '[broken](missing.md)');
+  await expect(validateRelease(root)).rejects.toThrow(/^Broken local link in skills[\\/]example[\\/]guide\.md \(ENOENT\)$/);
+});
+test('distinguishes inline examples from real links and images on the same line', async () => {
+  const root = await fixture();
+  const file = join(root, 'skills/example/guide.md');
+  const examples = '`[Delivery](delivery.md)` and ``[Ticket](issues/01.md)`` and `[Unit](delivery/01.md)`';
+  await writeFile(file, examples + ' [`skill`](SKILL.md#section) ![image](SKILL.md)');
+  expect((await validateRelease(root)).links).toBe(2);
+  await writeFile(file, examples + ' [broken](missing.md)');
   await expect(validateRelease(root)).rejects.toThrow('ENOENT');
+});
+test('rejects paths outside the checkout without echoing their values', async () => {
+  const root = await fixture();
+  const file = join(root, 'skills/example/guide.md');
+  const outside = '/example/file.md';
+  for (const target of ['../../../outside.md', 'Z:' + outside, new URL('file:' + outside).href]) {
+    await writeFile(file, '[invalid](' + target + ')');
+    await expect(validateRelease(root)).rejects.toThrow(/^Local link escapes repository in skills[\\/]example[\\/]guide\.md$/);
+  }
+});
+test('the CLI reports a broken link without printing the checkout or target', async () => {
+  const root = await fixture();
+  await mkdir(join(root, 'utilities/validation'), { recursive: true });
+  const script = join(root, 'utilities/validation/release-catalog.ts');
+  await copyFile(join(import.meta.dir, 'release-catalog.ts'), script);
+  await writeFile(join(root, 'skills/example/guide.md'), '[broken](missing.md)');
+  const result = Bun.spawnSync([process.execPath, script]);
+  expect(result.exitCode).toBe(1);
+  expect(result.stdout.toString()).toBe('');
+  expect(result.stderr.toString().trim()).toMatch(/^Broken local link in skills[\\/]example[\\/]guide\.md \(ENOENT\)$/);
 });
 test('rejects a skill omitted from catalog', async () => {
   const root = await fixture(); await mkdir(join(root, 'skills/extra'));

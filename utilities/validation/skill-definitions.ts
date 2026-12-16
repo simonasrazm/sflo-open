@@ -1,10 +1,12 @@
-const root = new URL('../../', import.meta.url);
-const files = [...new Bun.Glob('skills/*/SKILL.md').scanSync({ cwd: root.pathname, absolute: true })];
+import { resolve } from 'node:path';
+
+const root = resolve(import.meta.dir, '../..');
+const files = [...new Bun.Glob('skills/*/SKILL.md').scanSync({ cwd: root })];
 if (!files.length) throw new Error('No public skills found.');
 
 const names = new Set<string>();
 for (const file of files) {
-  const text = await Bun.file(file).text();
+  const text = await Bun.file(resolve(root, file)).text();
   const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/);
   if (!frontmatter) throw new Error(`${file}: missing YAML frontmatter`);
   const name = frontmatter[1].match(/^name:\s*(.+)$/m)?.[1].trim();
